@@ -43,7 +43,7 @@ To combat this, Poland's national, regional, and city governments have made step
 
 This analysis aims to answer the questions:
 
-1. **Did Kraków's PM2.5 leveels begin falling faster after its 2019 solid-fuel ban, after accounting for weather and season?**
+1. **Did Kraków's PM2.5 levels begin falling faster after its 2019 solid-fuel ban, after accounting for weather and season?**
 2. **Was this change larger than in comparable Polish cities without a ban (Warsaw and Gdańsk)?**
 
 ## Data and Methods
