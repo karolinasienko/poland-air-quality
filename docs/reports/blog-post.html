@@ -8,7 +8,7 @@
 
 <meta name="author" content="Karolina Sienko">
 <meta name="dcterms.date" content="2026-11-29">
-<meta name="description" content="Exploring air pollution across Polish cities and how wind speed, relative humidity, and temperature relate to PM2.5 concentrations">
+<meta name="description" content="Exploring air pollution across Polish cities and how wind speed and temperature relate to PM2.5 concentrations">
 
 <title>Analyzing PM2.5 Concentrations in Poland</title>
 <style>
@@ -64,7 +64,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="blog-post_files/libs/clipboard/clipboard.min.js"></script>
@@ -132,7 +151,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Exploring air pollution across Polish cities and how wind speed, relative humidity, and temperature relate to PM2.5 concentrations
+    Exploring air pollution across Polish cities and how wind speed and temperature relate to PM2.5 concentrations
   </div>
 </div>
 
@@ -163,104 +182,136 @@ window.Quarto = {
 
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>Throughout my childhood, I visited my family in Poland every year, and each time, I had to readjust to a different way of life. One aspect of everyday life always stood out to me: before you could take a shower, someone had to heat the water. Unless I wanted to take an ice-cold shower, I had to let my Dziadek (grandfather) know ahead of time. He would go down to the boiler in the basement, add either wood or coal, and light it. Thirty minutes later, I could finally take a nice, hot shower.</p>
-<p>I’ve always noticed the differences in heating practices at home in Vermont versus those back in Poland, but I never really thought about how my family, or people across Poland, actually heated their homes and water. I especially never thought about where all that smoke went, and what it was doing to the air my family breathed – until this project.</p>
+<p>When I visited my family in Poland as a kid, a hot shower took planning. I’d tell my Dziadek (grandfather) ahead of time, and he’d go down to the basement, load the boiler with coal or wood, and light it. Half an hour later, there was hot water.</p>
+<p>In Vermont, I never had to plan a shower. But millions of Polish homes still heat this way, and the smoke from those boilers is a major source of air pollution in Polish cities.</p>
 </section>
 <section id="background" class="level2">
 <h2 class="anchored" data-anchor-id="background">Background</h2>
-<p>Poland has a history of not pritoritizing climate change and combatting greenhouse gas emissions, because of their heavy reliance on coal. In 2025, they generated over 50% of its electricity from coal, compared to around 15% for the US (https://www.theguardian.com/world/2026/oct/07/poland-solidarity-eu-energy-resilience-russian-aggression-economy). During that year, Poland had an average anual PM2.5 concentration of 15.4 µg/m³ (https://www.iqair.com/me/world-most-polluted-countries), over <strong>3 times</strong> the World Health Organization’s recommended annual average PM2.5 limit of 5 µg/m³ (https://www.who.int/news-room/feature-stories/detail/what-are-the-who-air-quality-guidelines). Krakow, the second largest city in Poland and historically one of the most polluted cities in Europe (https://environment.ec.europa.eu/topics/urban-environment/european-green-capital-award/citizen-diaries/krakow-air-protection_en), had an even greater annual PM2.5 concentration of 17.4 µg/m³ (https://www.iqair.com/me/world-most-polluted-cities?cities=BFZfmahGt9f5zhB5Q) – almost <strong>3.5 times</strong> the recommended limit.</p>
-<p>In recent years the Polish government, along with the European Union, have been taking steps to address these high levels of air pollutants. In 2014, E.U. leaders adopted the 2030 climate and energy framework that aims to cut overall emissions in the European Union by 40% from 1990 levels by 2030. Each country has its own reduction target, and Poland committed to reduce its emissions by 7% compared to 2005 levels. (https://www.eesi.org/articles/view/polands-transition-to-a-cleaner-economy)</p>
-<p>While there are national initiatives to combat greenhouse gas emissions in Poland, there are also restrictions and bans being put in place at the voivodeship- and city-level. For example, Malopolska (where Krakow is) has been implementing various restrictions on boilers and fireplaces. Since July 1, 2017, it’s forbidden to use a new coal or wood boiler or wood burning fireplace with emission parameters worse than what the EU set in their Ecodesign Regulations. It’s also forbidden to burn wood that hasn’t been dried for at least two seasons.</p>
-<p>Since July 1, 2017, in Malopolska:</p>
-<ul>
-<li>It’s forbidden to use a new coal or wood boiler or wood burning fireplace with emission parameters worse than what the EU set in their Ecodesign Regulations.</li>
-<li>Coal sludge is banned from being burned. This coal waste contains large amounts of moisture, ash, and other pollutants that contribute to air pollution when burning.</li>
-<li>It’s forbidden to burn wood with a moisture content greater than 20%. It must be dried for at least two seasons before burning.</li>
-<li>Newly installed fireplaces, room heaters, and stoves have to meet the EU’s ecodesign requirements.</li>
-</ul>
-<p>Since May 1, 2024, in Malopolska:</p>
-<ul>
-<li>People must have replaced boilers using coal or wood that do not meet any emission standards. Co-financing from the government is available to help subsidize the cost of replacements.</li>
-<li>Only fireplaces that meet ecodesign requirements, or with a heat efficiency of at least 80%, will be allowed. Fireplaces that don’t meet these standards will need to be equipped with a device reducing particulate matter.</li>
-</ul>
-<p>Most notably, on September 1, 2019, Krakow banned the burning of solid fuels (coal and wood) in boilers, stovers, and fireplaces. This leads us to our main question:</p>
-<p><em>Did Kraków’s 2019 solid-fuel ban reduce PM2.5 more than in comparable Polish cities (Warsaw and Gdansk), after accounting for weather?</em></p>
-<p>I also wanted to explore <em>how wind, temperature and humidity relate to PM2.5, and that relationship differs by season</em>.</p>
+<p>Poland relies heavily on coal, which generated over 50% of its electricity in 2025, compared with around 15% in the US <span class="citation" data-cites="partington2026poland">(<a href="#ref-partington2026poland" role="doc-biblioref">Partington 2026</a>)</span>. Coal and wood are also widely burned to heat homes, and this contributes to some of the worst air quality in Europe. In 2025, Poland’s average annual PM2.5 concentration was 15.4 µg/m³ <span class="citation" data-cites="iqair2026mostpolluted">(<a href="#ref-iqair2026mostpolluted" role="doc-biblioref">IQAir 2026</a>)</span>, more than <strong>three times</strong> the World Health Organization’s guideline of 5 µg/m³ <span class="citation" data-cites="who2021airquality">(<a href="#ref-who2021airquality" role="doc-biblioref">World Health Organization 2021</a>)</span>. Kraków, Poland’s second-largest city and historically one of the most polluted in Europe <span class="citation" data-cites="europeancommission2023krakow">(<a href="#ref-europeancommission2023krakow" role="doc-biblioref">European Commission 2023</a>)</span>, averaged 17.4 µg/m³ <span class="citation" data-cites="iqair2025krakow">(<a href="#ref-iqair2025krakow" role="doc-biblioref">IQAir 2025</a>)</span>, almost <strong>3.5 times</strong> the guideline.</p>
+<p>To combat this, Poland’s regional and city governments have made steps to restrict household burning. Since 2017, the Małopolska region (which includes Kraków) has banned burning coal sludge and wet wood, and has required new boilers, stoves, and fireplaces to meet EU emission standards. Since May 2024, households across the region have had to replace older coal and wood boilers that meet no emission standards. Kraków went further by implementing a ban on September 1, 2019 that prohibited burning solid fuels, such as coal and wood, in boilers, stoves, and fireplaces altogether <span class="citation" data-cites="malopolska_antismog">(<a href="#ref-malopolska_antismog" role="doc-biblioref"><em>Anti-Smog Resolution</em> 2026</a>)</span>.</p>
+<p>This analysis aims to answer the questions:</p>
+<ol type="1">
+<li><em>Did Kraków’s PM2.5 begin falling faster after its 2019 solid-fuel ban, after accounting for weather and season?</em></li>
+<li><em>Was this change larger than in comparable Polish cities without a ban (Warsaw and Gdańsk)?</em></li>
+</ol>
 </section>
-<section id="data-access" class="level2">
-<h2 class="anchored" data-anchor-id="data-access">Data Access</h2>
-<p>Will explain why I chose this time range (8 years before the 2019 ban, 5 years after) and these cities. Also plan to note limitations.</p>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<section id="study-design" class="level3">
+<h3 class="anchored" data-anchor-id="study-design">Study design</h3>
+<p>This analysis compares monthly PM2.5 concentrations in three Polish cities from January 2011 through December 2025.</p>
+<p><strong>Cities</strong>: Kraków is the “treated” city. The government established a ban on burning coal and wood for home heating on September 1, 2019. Warsaw and Gdańsk are the comparison cities. Both are large cities with continuous PM2.5 records, and neither had a solid-fuel ban in effect when Kraków’s began. Comparing Kraków with these two cities helps separate the effect of the ban from changes that affected the whole country, such as the national Clean Air Programme and the COVID-19 pandemic. The comparison cities also differ geographically from Kraków: Warsaw is located in the central lowlands of Poland and Gdańsk is on the Baltic coast, while Kraków is located in the Vistula River valley, where the surroudning topography hinders air circulation <span class="citation" data-cites="zareba2024air">(<a href="#ref-zareba2024air" role="doc-biblioref">Zareba et al. 2024</a>)</span>.</p>
+<p><strong>Time range</strong>: The study starts in January 2011, because the Kraków station was missing data for January–April 2010, and starting with a full year keep every winter equally represented. It ends in December 2025, the most recent complete year. This gives 104 months before the ban and 76 months after it.</p>
+<p><strong>Processing</strong>: I averaged daily PM2.5 to monthly means for each city. Hourly wind speed was averaged to daily and then monthly values. A day was classified as calm if its mean wind speed was below 2 m/s, and each month’s calm-wind variable is the proportion of calm days. Daily mean temperatures were averaged to monthly means.</p>
+</section>
+<section id="data-access" class="level3">
+<h3 class="anchored" data-anchor-id="data-access">Data Access</h3>
+<p>The data are not included in this repository. Download them from the sources below and save them in a <code>data/</code> folder in the project’s root directory, so that the code can find them.</p>
+<section id="pm2.5-concentration-data" class="level4">
+<h4 class="anchored" data-anchor-id="pm2.5-concentration-data">PM2.5 concentration data</h4>
+<p><strong>Stations.</strong> Because the ban targeted smoke from home heating, I used one urban background station per city: a residential site rather than one near a busy road or factory. In Kraków, this meant ul. Bujaka rather than ul. Bulwarowa, which GIOŚ classifies as industrial. Bujaka had no daily PM2.5 data for 2020–2022, so I used the urban background station at os. Piastów for those years. Station codes changed in 2015, so I matched old and new codes using the GIOŚ station metadata (<strong>?@tbl-stations</strong>).</p>
+<p>Daily PM2.5 data came from the GIOŚ measurement data bank archive <span class="citation" data-cites="gios">(<a href="#ref-gios" role="doc-biblioref">Główny Inspektorat Ochrony Środowiska n.d.</a>)</span>. For each year from 2011 to 2025, I downloaded the file “Wyniki pomiarów z [year] roku” (“Measurement results from [year]”) and used the daily PM2.5 file (<code>PM2.5_24g.xlsx</code>).</p>
+<p><strong>Stations</strong>: For each city, I used a station in a residential area rather than one near a busy road or factory, because the ban targeted smoke from home heating. In Kraków, this meant ul. Bujaka rather than ul. Bulwarowa, which GIOŚ classifies as industrial. I followed similar reasoning for the other two cities.</p>
+</section>
+<section id="wind-speed-and-temperature-data" class="level4">
+<h4 class="anchored" data-anchor-id="wind-speed-and-temperature-data">Wind speed and temperature data</h4>
+<p>Each city’s data were downloaded from the Open-Meteo Historical Weather API <span class="citation" data-cites="openmeteo">(<a href="#ref-openmeteo" role="doc-biblioref">Zippenfenig 2023</a>)</span> using the ERA5-Seamless dataset, which combines ERA5 <span class="citation" data-cites="hersbach_ERA5">(<a href="#ref-hersbach_ERA5" role="doc-biblioref">Hersbach 2023</a>)</span> and ERA5-Land <span class="citation" data-cites="Munoz_ERA5_LAND">(<a href="#ref-Munoz_ERA5_LAND" role="doc-biblioref">Muñoz Sabater 2019</a>)</span> reanalysis. For January 1, 2011 to December 31, 2025, I downloaded hourly wind speed (10 m, in m/s) and daily mean temperature (2 m, in °C), with times in the Polish timezone (Europe/Berlin). The coordinates used were Kraków (50.0614, 19.9366), Warsaw (52.2298, 21.0118), and Gdańsk (54.3523, 18.6491).</p>
+<p>The exact queries for each city are linked below:</p>
 <ul>
-<li><p>Daily PM2.5 levels in Krakow, Warsaw, and Gdansk from 2011-2025: <a href="https://powietrze.gios.gov.pl/pjp/archives">GIOS station data</a></p></li>
-<li><p>Weather data for all three cities from 2011-2025: <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo Historical Weather API</a></p>
-<ul>
-<li>Hourly 10m wind speed data</li>
-<li>Hourly relative humidity data</li>
-<li>Daily 2m temperature data</li>
-</ul></li>
+<li><a href="https://open-meteo.com/en/docs/historical-weather-api?csv_coordinates=50.06,+19.94%0A52.23,+21.01%0A54.35,+18.65&amp;start_date=2011-01-01&amp;end_date=2025-12-31&amp;daily=temperature_2m_mean&amp;hourly=wind_speed_10m&amp;timezone=Europe%2FBerlin&amp;wind_speed_unit=ms&amp;models=era5_seamless&amp;latitude=50.0614&amp;longitude=19.9366#settings">Kraków</a></li>
+<li><a href="https://open-meteo.com/en/docs/historical-weather-api?csv_coordinates=50.06,+19.94%0A52.23,+21.01%0A54.35,+18.65&amp;start_date=2011-01-01&amp;end_date=2025-12-31&amp;daily=temperature_2m_mean&amp;hourly=wind_speed_10m&amp;timezone=Europe%2FBerlin&amp;wind_speed_unit=ms&amp;models=era5_seamless&amp;latitude=52.2298&amp;longitude=21.0118#settings">Warsaw</a></li>
+<li><a href="https://open-meteo.com/en/docs/historical-weather-api?csv_coordinates=50.06,+19.94%0A52.23,+21.01%0A54.35,+18.65&amp;start_date=2011-01-01&amp;end_date=2025-12-31&amp;daily=temperature_2m_mean&amp;hourly=wind_speed_10m&amp;timezone=Europe%2FBerlin&amp;wind_speed_unit=ms&amp;models=era5_seamless&amp;latitude=54.3523&amp;longitude=18.6491#settings">Gdańsk</a></li>
 </ul>
+</section>
+</section>
 </section>
 <section id="variables" class="level2">
 <h2 class="anchored" data-anchor-id="variables">Variables</h2>
 <p><strong>Response</strong>:</p>
-<p>PM2.5 concentration, continuous</p>
+<ul>
+<li>PM2.5 concentration, continuous</li>
+</ul>
 <p><strong>Explanatory</strong>:</p>
 <ul>
 <li>Time (months) since ban (September 2019 = 0), continuous</li>
 <li>Post-ban period (pre/post September 2019), categorical</li>
-<li>City (Krakow, Warsaw, Gdansk), categorical</li>
+<li>City (Kraków, Warsaw, Gdańsk), categorical</li>
 <li>Season (Winter, Spring, Summer, Fall), categorical</li>
 <li>Proportion of calm days (days with mean wind &lt; 2 m/s), continuous</li>
 <li>Mean monthly temperature (°C), continuous</li>
-<li>Mean monthly relative humidity (%), continuous</li>
 </ul>
 </section>
-<section id="direct-acyclical-graph-dag" class="level2">
-<h2 class="anchored" data-anchor-id="direct-acyclical-graph-dag">Direct Acyclical Graph (DAG)</h2>
+<section id="directed-acyclic-graph" class="level2">
+<h2 class="anchored" data-anchor-id="directed-acyclic-graph">Directed Acyclic Graph</h2>
+<p>The directed acyclic graph (DAG) below shows the hypothesized causal relationships between PM2.5 levels in Poland and its drivers. Solid boxes are measured variables, dashed boxes are unmeasured, and the response variable is shown in green.</p>
 <div class="cell" data-layout-align="default">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>flowchart LR</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  season --&gt; calm_wind</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  season --&gt; humidity</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  season --&gt; temperature</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  temperature --&gt; humidity</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  temperature --&gt; calm_wind</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  humidity --&gt; pm25</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  calm_wind --&gt; pm25</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  season["Season"] --&gt; temp["Temperature"]</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  season --&gt; calm["Calm-wind days"]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  season --&gt; humidity["Relative humidity"]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  season --&gt; pm25</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  temp --&gt; humidity</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  temp --&gt; calm</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  temp --&gt; pm25</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  city["City"] --&gt; temp</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  city --&gt; calm</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  city --&gt; post_ban</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  time --&gt; post_ban</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  post_ban --&gt; pm25</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  city --&gt; temperature</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  city --&gt; calm_wind</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  temp --&gt; heating["Home heating demand"]</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  season --&gt; heating</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  heating --&gt; emissions["Solid-fuel heating emissions"]</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  city --&gt; emissions</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  ban["Ban in effect (Kraków only, from Sept 2019)"] --&gt; emissions</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  emissions --&gt; pm25["PM2.5"]</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  calm --&gt; pm25</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  humidity --&gt; pm25</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  clean_air_programme["Clean Air Programme"] --&gt; emissions</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  coal_decline["Long-term decline in coal heating"] --&gt; emissions</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  covid["COVID-19 (2020)"] --&gt; pm25</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  station["Station switch (Kraków, 2020–2022)"] --&gt; pm25</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  classDef unmeasured stroke-dasharray: 5 5</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  classDef outcome fill:#ddead1,stroke:#87ab69</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  class heating,emissions,clean_air_programme,coal_decline,covid,station,humidity unmeasured</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  class pm25 outcome</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
 <pre class="mermaid mermaid-js">flowchart LR
-  season --&gt; calm_wind
-  season --&gt; humidity
-  season --&gt; temperature
+  season["Season"] --&gt; temp["Temperature"]
+  season --&gt; calm["Calm-wind days"]
+  season --&gt; humidity["Relative humidity"]
+  season --&gt; pm25
+  temp --&gt; humidity
+  temp --&gt; calm
+  temp --&gt; pm25
+  city["City"] --&gt; temp
+  city --&gt; calm
 
-  temperature --&gt; humidity
-  temperature --&gt; calm_wind
+  temp --&gt; heating["Home heating demand"]
+  season --&gt; heating
+  heating --&gt; emissions["Solid-fuel heating emissions"]
+  city --&gt; emissions
+  ban["Ban in effect (Kraków only, from Sept 2019)"] --&gt; emissions
 
+  emissions --&gt; pm25["PM2.5"]
+  calm --&gt; pm25
   humidity --&gt; pm25
-  calm_wind --&gt; pm25
 
-  city --&gt; post_ban
-  time --&gt; post_ban
+  clean_air_programme["Clean Air Programme"] --&gt; emissions
+  coal_decline["Long-term decline in coal heating"] --&gt; emissions
+  covid["COVID-19 (2020)"] --&gt; pm25
+  station["Station switch (Kraków, 2020–2022)"] --&gt; pm25
 
-  post_ban --&gt; pm25
-  
-  city --&gt; temperature
-  city --&gt; calm_wind
+  classDef unmeasured stroke-dasharray: 5 5
+  classDef outcome fill:#ddead1,stroke:#87ab69
+  class heating,emissions,clean_air_programme,coal_decline,covid,station,humidity unmeasured
+  class pm25 outcome
 </pre>
 </div>
 <p></p></figure><p></p>
@@ -279,440 +330,564 @@ window.Quarto = {
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"R/util.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="pm2.5-average-pm2.5-to-monthly" class="level3">
-<h3 class="anchored" data-anchor-id="pm2.5-average-pm2.5-to-monthly">PM2.5: Average PM2.5 to monthly</h3>
-<section id="load-pm2.5-data" class="level4">
-<h4 class="anchored" data-anchor-id="load-pm2.5-data">Load PM2.5 data</h4>
-<p>Want to use “ul. Bujaka” station - one of two Krakow stations in the 2011 file, the other is “Bulwarowa”, an industrial site next to the Nowa Huta steelworks. Its readings would partly reflect the steelworks rather than home heating.</p>
-<p><strong>Function to read one year’s file and return Krakow’s daily values.</strong></p>
-<p>There are 16 files for hourly PM2.5 concentration in Poland from 2011-2025, measured at different stations throughout the country. Since the structure of the files changed a bit over time, I made a function to handle the differences in the files.</p>
-<p>The differences:</p>
-<ul>
-<li>The station code row is row 1 in the 2011-2015 files, and row 2 with metadata rows below in the 2016-2025 files.</li>
-<li>In the 2016-2018 files, the PM2.5 values are stored as text with commas as decimals</li>
-<li>The station code for my chosen station changed after 2014. In 2011-2014 it was “MpKrakowWIOSBuja6119”, and 2015 onward it’s “MpKrakBujaka”</li>
-<li>The Bujaka station is missing from the 2020-2022 files, and the only Krakow station in the files for that time range is “MpKrakOsPias”. These are the three years right after the ban, so I know they are some of the most important. This station will be used for that time range. Any significant jump could be partly because of the different station. NOTE THIS IN LIMITATIONS.</li>
-</ul>
+<section id="pm2.5-data" class="level3">
+<h3 class="anchored" data-anchor-id="pm2.5-data">PM2.5 data</h3>
+<section id="load-data" class="level4">
+<h4 class="anchored" data-anchor-id="load-data">1. Load data</h4>
+<p>The <code>read_city_daily()</code> function was created to read one year’s GIOŚ file and return the recorded daily PM2.5 concentration for one station. This is inside the <code>read_city_daily()</code> function, which reads each yearly GIOŚ PM2.5 file and stacks all years into one daily table, for one city.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># FUNCTION to read one year'a GIOS file and returns daily PM2.5 for one station </span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>read_pm_year <span class="ot">&lt;-</span> <span class="cf">function</span>(filename, station_codes) {</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># -- Find the row with the station codes (row 1 in 2011-2015, row 2 from 2016)</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Read only the first column</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    first_col <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(filename, </span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                            <span class="at">range =</span> <span class="fu">cell_cols</span>(<span class="st">"A"</span>), </span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>                            <span class="at">col_names =</span> <span class="cn">FALSE</span>, </span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>                            <span class="co"># add this to remove warnings</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>                            <span class="at">.name_repair =</span> <span class="st">"minimal"</span>)[[<span class="dv">1</span>]] </span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Find the "Kod stacji" row</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    header_row <span class="ot">&lt;-</span> <span class="fu">which</span>(first_col <span class="sc">==</span> <span class="st">"Kod stacji"</span>)</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Read from that row down (as text because of metadata rows)</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    text_data <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(filename, <span class="at">skip =</span> header_row <span class="sc">-</span> <span class="dv">1</span>, <span class="at">col_types =</span> <span class="st">"text"</span>)</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Use the first station code in list that exists in this file</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    station <span class="ot">&lt;-</span> <span class="fu">intersect</span>(station_codes, <span class="fu">names</span>(text_data))[<span class="dv">1</span>]</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    text_data <span class="sc">|&gt;</span> </span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        <span class="fu">select</span>(<span class="at">date =</span> <span class="st">`</span><span class="at">Kod stacji</span><span class="st">`</span>, <span class="at">pm25 =</span> <span class="fu">all_of</span>(station)) <span class="sc">|&gt;</span> <span class="co"># need all_of() because `station` is a variable holding the column name - tells select() to use the name stored in the variable instead of a column called station</span></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>        <span class="fu">mutate</span>(</span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>            <span class="at">date =</span> <span class="fu">as.Date</span>(<span class="fu">as.numeric</span>(date), <span class="at">origin =</span> <span class="st">"1899-12-30"</span>),</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>            <span class="at">pm25 =</span> <span class="fu">as.numeric</span>(<span class="fu">str_replace</span>(pm25, <span class="st">","</span>, <span class="st">"."</span>)), <span class="co"># replace comma decimals in 2016-2018</span></span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>            <span class="at">station_code =</span> station</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>        ) <span class="sc">|&gt;</span> </span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>        <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(date)) <span class="co"># remove metadata rows</span></span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<p><strong>Using function to load data</strong></p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>filenames <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"data/2011_PM2.5_24g.xlsx"</span>,</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2012_PM2.5_24g.xlsx"</span>,</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2013_PM2.5_24g.xlsx"</span>,</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2014_PM2.5_24g.xlsx"</span>,</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2015_PM25_24g.xlsx"</span>,</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2016_PM2.5_24g.xlsx"</span>,</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2017_PM25_24g.xlsx"</span>,</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2018_PM25_24g.xlsx"</span>,</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2019_PM25_24g.xlsx"</span>,</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2020_PM25_24g.xlsx"</span>,</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2021_PM25_24g.xlsx"</span>,</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2022_PM25_24g.xlsx"</span>,</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2023_PM25_24g.xlsx"</span>,</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2024_PM25_24g.xlsx"</span>,</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2025_PM25_24g.xlsx"</span>)</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Old and new names of same station (from GIOS metadata file)</span></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>krakow_stations <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"MpKrakowWIOSBuja6119"</span>, <span class="st">"MpKrakBujaka"</span>, <span class="st">"MpKrakOsPias"</span>)</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>warsaw_stations <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"MzWarszUrsynow"</span>, <span class="st">"MzWarWokalna"</span>)</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>gdansk_stations <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Pm.01w.02m"</span>, <span class="st">"PmGdaPowWiel"</span>)</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="co"># FUNCTION to read each yearly file and stack all years into one daily table for one city</span></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>read_city_daily <span class="ot">&lt;-</span> <span class="cf">function</span>(station_codes, filenames) {</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Empty list to hold one table per file</span></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    results <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (file <span class="cf">in</span> filenames) {</span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>        results[[file]] <span class="ot">&lt;-</span> <span class="fu">read_pm_year</span>(file, <span class="at">station_codes =</span> station_codes)</span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Stacking tables</span></span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">bind_rows</span>(results)</span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Daily tables</span></span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>daily_krakow_pm <span class="ot">&lt;-</span> <span class="fu">read_city_daily</span>(krakow_stations, filenames)</span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>daily_warsaw_pm <span class="ot">&lt;-</span> <span class="fu">read_city_daily</span>(warsaw_stations, filenames)</span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>daily_gdansk_pm <span class="ot">&lt;-</span> <span class="fu">read_city_daily</span>(gdansk_stations, filenames)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>filenames <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"data/2011_PM2.5_24g.xlsx"</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2012_PM2.5_24g.xlsx"</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2013_PM2.5_24g.xlsx"</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2014_PM2.5_24g.xlsx"</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2015_PM25_24g.xlsx"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2016_PM2.5_24g.xlsx"</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2017_PM25_24g.xlsx"</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2018_PM25_24g.xlsx"</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2019_PM25_24g.xlsx"</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2020_PM25_24g.xlsx"</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2021_PM25_24g.xlsx"</span>,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2022_PM25_24g.xlsx"</span>,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2023_PM25_24g.xlsx"</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2024_PM25_24g.xlsx"</span>,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>              <span class="st">"data/2025_PM25_24g.xlsx"</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Old and new names of same station (from GIOŚ metadata file)</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>krakow_stations <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"MpKrakowWIOSBuja6119"</span>, <span class="st">"MpKrakBujaka"</span>, <span class="st">"MpKrakOsPias"</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>warsaw_stations <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"MzWarszUrsynow"</span>, <span class="st">"MzWarWokalna"</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>gdansk_stations <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Pm.01w.02m"</span>, <span class="st">"PmGdaPowWiel"</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Daily tables</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>daily_krakow_pm <span class="ot">&lt;-</span> <span class="fu">read_city_daily</span>(krakow_stations, filenames)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>daily_warsaw_pm <span class="ot">&lt;-</span> <span class="fu">read_city_daily</span>(warsaw_stations, filenames)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>daily_gdansk_pm <span class="ot">&lt;-</span> <span class="fu">read_city_daily</span>(gdansk_stations, filenames)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="monthly-average-pm2.5" class="level4">
-<h4 class="anchored" data-anchor-id="monthly-average-pm2.5">Monthly average PM2.5</h4>
+<section id="average-pm2.5-to-monthly" class="level4">
+<h4 class="anchored" data-anchor-id="average-pm2.5-to-monthly">2. Average PM2.5 to monthly</h4>
+<p>The <code>daily_to_monthly()</code> function averages daily PM2.5 concentrations to monthly averages for a city.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># FUNCTION to average a city's daily PM2.5 to monthly</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>daily_to_monthly <span class="ot">&lt;-</span> <span class="cf">function</span>(daily_pm) {</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    daily_pm <span class="sc">|&gt;</span> </span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">year</span>(date), <span class="at">month =</span> <span class="fu">month</span>(date)) <span class="sc">|&gt;</span> </span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">group_by</span>(year, month) <span class="sc">|&gt;</span> </span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">summarize</span>(<span class="at">pm25 =</span> <span class="fu">mean</span>(pm25, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>                  <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Monthly tables</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>monthly_krakow_pm <span class="ot">&lt;-</span> <span class="fu">daily_to_monthly</span>(daily_krakow_pm)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>monthly_warsaw_pm <span class="ot">&lt;-</span> <span class="fu">daily_to_monthly</span>(daily_warsaw_pm)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>monthly_gdansk_pm <span class="ot">&lt;-</span> <span class="fu">daily_to_monthly</span>(daily_gdansk_pm)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co"># One PM2.5 table with all cities</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>monthly_pm <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">Krakow =</span> monthly_krakow_pm,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">Warsaw =</span> monthly_warsaw_pm,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">Gdansk =</span> monthly_gdansk_pm,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">.id =</span> <span class="st">"city"</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+</section>
+<section id="wind-speed-and-temperature-data-1" class="level3">
+<h3 class="anchored" data-anchor-id="wind-speed-and-temperature-data-1">Wind speed and temperature data</h3>
+<section id="load-data-1" class="level4">
+<h4 class="anchored" data-anchor-id="load-data-1">Load data</h4>
+<p>The <code>read_wind_speed()</code> and <code>read_temp()</code> functions read wind speed and temperature data for a city.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load wind speed and temperature data for each city</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>krakow_wind_temp <span class="ot">&lt;-</span> <span class="st">"data/open-meteo-50.10N19.90E214m.csv"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>warsaw_wind_temp <span class="ot">&lt;-</span> <span class="st">"data/open-meteo-52.20N21.00E113m.csv"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>gdansk_wind_temp <span class="ot">&lt;-</span> <span class="st">"data/open-meteo-54.40N18.60E10m.csv"</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Reading in data for each city</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>krakow_hourly_wind <span class="ot">&lt;-</span> <span class="fu">read_wind_speed</span>(krakow_wind_temp)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>krakow_daily_temp <span class="ot">&lt;-</span> <span class="fu">read_temp</span>(krakow_wind_temp)</span>
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Monthly tables</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>monthly_krakow_pm <span class="ot">&lt;-</span> <span class="fu">daily_to_monthly</span>(daily_krakow_pm)</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>monthly_warsaw_pm <span class="ot">&lt;-</span> <span class="fu">daily_to_monthly</span>(daily_warsaw_pm)</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>monthly_gdansk_pm <span class="ot">&lt;-</span> <span class="fu">daily_to_monthly</span>(daily_gdansk_pm)</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co"># One PM2.5 table with all cities</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>monthly_pm <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">Krakow =</span> monthly_krakow_pm,</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">Warsaw =</span> monthly_warsaw_pm,</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">Gdansk =</span> monthly_gdansk_pm,</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">.id =</span> <span class="st">"city"</span></span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>warsaw_hourly_wind <span class="ot">&lt;-</span> <span class="fu">read_wind_speed</span>(warsaw_wind_temp)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>warsaw_daily_temp <span class="ot">&lt;-</span> <span class="fu">read_temp</span>(warsaw_wind_temp)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>gdansk_hourly_wind <span class="ot">&lt;-</span> <span class="fu">read_wind_speed</span>(gdansk_wind_temp)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>gdansk_daily_temp <span class="ot">&lt;-</span> <span class="fu">read_temp</span>(gdansk_wind_temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-</section>
-<section id="wind-speed-humidity-and-temperature-data" class="level3">
-<h3 class="anchored" data-anchor-id="wind-speed-humidity-and-temperature-data">Wind speed, humidity, and temperature data</h3>
-<section id="load-wind-speed-humidity-and-temperature-data" class="level4">
-<h4 class="anchored" data-anchor-id="load-wind-speed-humidity-and-temperature-data">Load wind speed, humidity, and temperature data</h4>
+<section id="wind-speed" class="level4">
+<h4 class="anchored" data-anchor-id="wind-speed">Wind Speed</h4>
+<section id="average-wind-speed-to-daily" class="level5">
+<h5 class="anchored" data-anchor-id="average-wind-speed-to-daily">Average wind speed to daily</h5>
+<p>The <code>hourly_to_daily_wind()</code> function averages hourly wind speed to daily averages for a city.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load wind speed, relative humidity, and temperature data for each city</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>krakow_wind_hum_temp <span class="ot">&lt;-</span> <span class="st">"data/open-meteo-50.02N19.95E214m.csv"</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>warsaw_wind_hum_temp <span class="ot">&lt;-</span> <span class="st">"data/open-meteo-52.27N20.96E113m.csv"</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>gdansk_wind_hum_temp <span class="ot">&lt;-</span> <span class="st">"data/open-meteo-54.38N18.67E10m.csv"</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co"># FUNCTION to read wind speed data for a city</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>read_wind_speed <span class="ot">&lt;-</span> <span class="cf">function</span>(filename) {</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Read csv as plain text because file contains two stacked tables plus metadata</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    lines <span class="ot">&lt;-</span> <span class="fu">read_lines</span>(filename)</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Find the start of each table</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    header <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">str_starts</span>(lines, <span class="st">"time"</span>))</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Hourly wind speed</span></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    hourly_wind_speed <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">I</span>(lines[header[<span class="dv">1</span>]<span class="sc">:</span>(header[<span class="dv">2</span>]<span class="sc">-</span><span class="dv">2</span>)])) <span class="sc">|&gt;</span> </span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>        <span class="fu">clean_names</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>        <span class="fu">select</span>(time, wind_speed_10m_m_s)</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    hourly_wind_speed</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="co"># FUNCTION to read relative humidity data for a city</span></span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>read_humidity <span class="ot">&lt;-</span> <span class="cf">function</span>(filename) {</span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Read csv as plain text because file contains two stacked tables plus metadata</span></span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>    lines <span class="ot">&lt;-</span> <span class="fu">read_lines</span>(filename)</span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Find the start of each table</span></span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    header <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">str_starts</span>(lines, <span class="st">"time"</span>))</span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Hourly relative humidity</span></span>
-<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>    hourly_humidity <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">I</span>(lines[header[<span class="dv">1</span>]<span class="sc">:</span>(header[<span class="dv">2</span>]<span class="sc">-</span><span class="dv">2</span>)])) <span class="sc">|&gt;</span> </span>
-<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>        <span class="fu">clean_names</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>        <span class="fu">select</span>(time, relative_humidity_2m_percent)</span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>    hourly_humidity</span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a><span class="co"># FUNCTION to read temperature data for a city</span></span>
-<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>read_temp <span class="ot">&lt;-</span> <span class="cf">function</span>(filename) {</span>
-<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Read csv as plain text because file contains two stacked tables plus metadata</span></span>
-<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>    lines <span class="ot">&lt;-</span> <span class="fu">read_lines</span>(filename)</span>
-<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Find the start of each table</span></span>
-<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>    header <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">str_starts</span>(lines, <span class="st">"time"</span>))</span>
-<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Daily average temperature dataframe</span></span>
-<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a>    daily_avg_temp <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">I</span>(lines[header[<span class="dv">2</span>]<span class="sc">:</span><span class="fu">length</span>(lines)])) <span class="sc">|&gt;</span></span>
-<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a>        <span class="fu">clean_names</span>()</span>
-<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>    daily_avg_temp</span>
-<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a><span class="co"># Reading in data for each city</span></span>
-<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>krakow_hourly_wind <span class="ot">&lt;-</span> <span class="fu">read_wind_speed</span>(krakow_wind_hum_temp)</span>
-<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>krakow_hourly_humidity <span class="ot">&lt;-</span> <span class="fu">read_humidity</span>(krakow_wind_hum_temp)</span>
-<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>krakow_daily_temp <span class="ot">&lt;-</span> <span class="fu">read_temp</span>(krakow_wind_hum_temp)</span>
-<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a>warsaw_hourly_wind <span class="ot">&lt;-</span> <span class="fu">read_wind_speed</span>(warsaw_wind_hum_temp)</span>
-<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a>warsaw_hourly_humidity <span class="ot">&lt;-</span> <span class="fu">read_humidity</span>(warsaw_wind_hum_temp)</span>
-<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a>warsaw_daily_temp <span class="ot">&lt;-</span> <span class="fu">read_temp</span>(warsaw_wind_hum_temp)</span>
-<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>gdansk_hourly_wind <span class="ot">&lt;-</span> <span class="fu">read_wind_speed</span>(gdansk_wind_hum_temp)</span>
-<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>gdansk_hourly_humidity <span class="ot">&lt;-</span> <span class="fu">read_humidity</span>(gdansk_wind_hum_temp)</span>
-<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a>gdansk_daily_temp <span class="ot">&lt;-</span> <span class="fu">read_temp</span>(gdansk_wind_hum_temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Average daily wind speed for each city</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>krakow_daily_wind <span class="ot">&lt;-</span> <span class="fu">hourly_to_daily_wind</span>(krakow_hourly_wind)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>warsaw_daily_wind <span class="ot">&lt;-</span> <span class="fu">hourly_to_daily_wind</span>(warsaw_hourly_wind)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>gdansk_daily_wind <span class="ot">&lt;-</span> <span class="fu">hourly_to_daily_wind</span>(gdansk_hourly_wind)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-</section>
-<section id="wind-speed" class="level3">
-<h3 class="anchored" data-anchor-id="wind-speed">Wind Speed</h3>
-<section id="average-wind-speed-to-daily" class="level4">
-<h4 class="anchored" data-anchor-id="average-wind-speed-to-daily">Average wind speed to daily</h4>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># FUNCTION for average daily wind speed for each city</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>hourly_to_daily_wind <span class="ot">&lt;-</span> <span class="cf">function</span>(hourly_wind_speed) {</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    hourly_wind_speed <span class="sc">|&gt;</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>        <span class="fu">mutate</span>(<span class="at">date =</span> <span class="fu">ymd</span>(<span class="fu">as.Date</span>(time))) <span class="sc">|&gt;</span> <span class="co"># Selecting date</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">group_by</span>(date) <span class="sc">|&gt;</span> </span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">summarize</span>(<span class="at">daily_wind_m_s =</span> <span class="fu">mean</span>(wind_speed_10m_m_s, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Average daily wind speed for each city</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>krakow_daily_wind <span class="ot">&lt;-</span> <span class="fu">hourly_to_daily_wind</span>(krakow_hourly_wind)</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>warsaw_daily_wind <span class="ot">&lt;-</span> <span class="fu">hourly_to_daily_wind</span>(warsaw_hourly_wind)</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>gdansk_daily_wind <span class="ot">&lt;-</span> <span class="fu">hourly_to_daily_wind</span>(gdansk_hourly_wind)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-</section>
-<section id="calculate-percentage-of-days-below-2-ms" class="level4">
-<h4 class="anchored" data-anchor-id="calculate-percentage-of-days-below-2-ms">Calculate percentage of days below 2 m/s</h4>
-<p>2 m/s is chosen as the threshold because this is about equivalent to about 4.5mph, which is the on the lower end of the range on the Beaufort scale that describes as a “light breeze” (from <a href="https://www.weather.gov/pqr/wind">NOAA</a>): “Wind felt on face. Leaves rustle and small twigs move. Ordinary wind vanes move.”</p>
+<section id="calculate-percentage-of-days-below-2-ms" class="level5">
+<h5 class="anchored" data-anchor-id="calculate-percentage-of-days-below-2-ms">Calculate percentage of days below 2 m/s</h5>
+<p>2 m/s is chosen as the threshold because this is about equivalent to about 4.5mph, which is the on the lower end of the range on the Beaufort scale that describes as a “light breeze” <span class="citation" data-cites="noaa_wind">(<a href="#ref-noaa_wind" role="doc-biblioref">National Weather Service 2024</a>)</span>: “Wind felt on face. Leaves rustle and small twigs move. Ordinary wind vanes move.”</p>
 <p>A day that averages below 2 m/s is mostly light wind with a few near-calm hours. This is the still air that lets smog build up.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># For Krakow</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>krakow_daily_wind_speed <span class="ot">&lt;-</span> <span class="fu">hourly_to_daily_wind</span>(krakow_hourly_wind)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Proportion of days below "calm" wind speed threshold</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>prop_calm_days <span class="ot">&lt;-</span> <span class="fu">sum</span>(krakow_daily_wind_speed<span class="sc">$</span>daily_wind_m_s <span class="sc">&lt;</span> <span class="dv">2</span>) <span class="sc">/</span> <span class="fu">nrow</span>(krakow_daily_wind_speed)</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>prop_calm_days</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># For Kraków - proportion of days below "calm" wind speed threshold</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>prop_calm_days <span class="ot">&lt;-</span> <span class="fu">sum</span>(krakow_daily_wind<span class="sc">$</span>daily_wind_m_s <span class="sc">&lt;</span> <span class="dv">2</span>) <span class="sc">/</span> <span class="fu">nrow</span>(krakow_daily_wind)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>prop_calm_days</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.260084</code></pre>
+<pre><code>[1] 0.2881913</code></pre>
 </div>
 </div>
-<p>This threshold of 2 m/s classifies about 26% of Krakow’s days as calm. A higher threshold of 3.2 m/s, used in some air-stagnation indices (https://pmc.ncbi.nlm.nih.gov/articles/PMC3532903/#S9), classified about 64% of days as calm and left little variation between months, so it was used only as a sensitivity check.</p>
+<p>This threshold of 2 m/s classifies about 28.8% of Kraków’s days as calm. A higher threshold of 3.2 m/s, used in some air-stagnation indices <span class="citation" data-cites="pmc">(<a href="#ref-pmc" role="doc-biblioref">n.d.</a>)</span>, classified about 66.3% of days as calm and left little variation between months, so it was used only as a sensitivity check.</p>
 </section>
-<section id="note-calm-days-summarize-by-month" class="level4">
-<h4 class="anchored" data-anchor-id="note-calm-days-summarize-by-month">Note calm days &amp; summarize by month</h4>
+<section id="note-calm-days-summarize-by-month" class="level5">
+<h5 class="anchored" data-anchor-id="note-calm-days-summarize-by-month">Note calm days &amp; summarize by month</h5>
+<p>The function <code>monthly_calm_pct()</code> is a function to find the percent of calm days in each month.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># FUNCTION for percent of calm days in each month</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>monthly_calm_pct <span class="ot">&lt;-</span> <span class="cf">function</span>(daily_wind_speed) {</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    monthly_calm <span class="ot">&lt;-</span> daily_wind_speed <span class="sc">|&gt;</span> </span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Add T/F column for below threshold</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">mutate</span>(<span class="at">is_calm =</span> (daily_wind_m_s <span class="sc">&lt;</span> <span class="dv">2</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>        <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">year</span>(date), <span class="at">month =</span> <span class="fu">month</span>(date)) <span class="sc">|&gt;</span> </span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>        <span class="fu">group_by</span>(year, month) <span class="sc">|&gt;</span> </span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">summarize</span>(<span class="at">prop_calm_days =</span> <span class="fu">sum</span>(is_calm)<span class="sc">/</span><span class="fu">n</span>(), <span class="co"># calm days per number of days in each month</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>                  <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    monthly_calm</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Percent monthly calm days for each city</span></span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>krakow_monthly_calm <span class="ot">&lt;-</span> <span class="fu">monthly_calm_pct</span>(krakow_daily_wind)</span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>warsaw_monthly_calm <span class="ot">&lt;-</span> <span class="fu">monthly_calm_pct</span>(warsaw_daily_wind)</span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>gdansk_monthly_calm <span class="ot">&lt;-</span> <span class="fu">monthly_calm_pct</span>(gdansk_daily_wind)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Percent monthly calm days for each city</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>krakow_monthly_calm <span class="ot">&lt;-</span> <span class="fu">monthly_calm_pct</span>(krakow_daily_wind)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>warsaw_monthly_calm <span class="ot">&lt;-</span> <span class="fu">monthly_calm_pct</span>(warsaw_daily_wind)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>gdansk_monthly_calm <span class="ot">&lt;-</span> <span class="fu">monthly_calm_pct</span>(gdansk_daily_wind)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="relative-humidity" class="level3">
-<h3 class="anchored" data-anchor-id="relative-humidity">Relative Humidity</h3>
-<section id="average-humidity-to-daily" class="level4">
-<h4 class="anchored" data-anchor-id="average-humidity-to-daily">Average humidity to daily</h4>
+<section id="temperature" class="level4">
+<h4 class="anchored" data-anchor-id="temperature">Temperature</h4>
+<section id="average-temperature-to-monthly" class="level5">
+<h5 class="anchored" data-anchor-id="average-temperature-to-monthly">Average temperature to monthly</h5>
+<p>The function <code>daily_to_monthly_temp()</code> averages daily temperature values to monthly temperature averages for each city.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># FUNCTION for average daily humidity for each city</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>hourly_to_daily_humidity <span class="ot">&lt;-</span> <span class="cf">function</span>(hourly_humidity) {</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    daily_humidity <span class="ot">&lt;-</span> hourly_humidity <span class="sc">|&gt;</span> </span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">date =</span> <span class="fu">as.Date</span>(time)) <span class="sc">|&gt;</span> </span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(date) <span class="sc">|&gt;</span> </span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">daily_humidity_pct =</span> <span class="fu">mean</span>(relative_humidity_2m_percent, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    daily_humidity</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-</section>
-<section id="average-humidity-to-monthly" class="level4">
-<h4 class="anchored" data-anchor-id="average-humidity-to-monthly">Average humidity to monthly</h4>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># FUNCTION for average monthly humidity for each city</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>daily_to_monthly_humidity <span class="ot">&lt;-</span> <span class="cf">function</span>(daily_humidity) {</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    monthly_humidity <span class="ot">&lt;-</span> daily_humidity <span class="sc">|&gt;</span> </span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">year</span>(date), <span class="at">month =</span> <span class="fu">month</span>(date)) <span class="sc">|&gt;</span> </span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(year, month) <span class="sc">|&gt;</span> </span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">monthly_humidity_pct =</span> <span class="fu">mean</span>(daily_humidity_pct, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>              <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    monthly_humidity</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Monthly average relative humidity in each city</span></span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>krakow_monthly_humidity <span class="ot">&lt;-</span> <span class="fu">daily_to_monthly_humidity</span>(<span class="fu">hourly_to_daily_humidity</span>(krakow_hourly_humidity))</span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>warsaw_monthly_humidity <span class="ot">&lt;-</span> <span class="fu">daily_to_monthly_humidity</span>(<span class="fu">hourly_to_daily_humidity</span>(warsaw_hourly_humidity))</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>gdansk_monthly_humidity <span class="ot">&lt;-</span> <span class="fu">daily_to_monthly_humidity</span>(<span class="fu">hourly_to_daily_humidity</span>(gdansk_hourly_humidity))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Monthly average temperature in each city</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>krakow_monthly_temp <span class="ot">&lt;-</span> <span class="fu">daily_to_monthly_temp</span>(krakow_daily_temp)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>warsaw_monthly_temp <span class="ot">&lt;-</span> <span class="fu">daily_to_monthly_temp</span>(warsaw_daily_temp)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>gdansk_monthly_temp <span class="ot">&lt;-</span> <span class="fu">daily_to_monthly_temp</span>(gdansk_daily_temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="temperature" class="level3">
-<h3 class="anchored" data-anchor-id="temperature">Temperature</h3>
-<section id="average-temperature-to-monthly" class="level4">
-<h4 class="anchored" data-anchor-id="average-temperature-to-monthly">Average temperature to monthly</h4>
+<section id="stack-each-weather-variable-and-join" class="level4">
+<h4 class="anchored" data-anchor-id="stack-each-weather-variable-and-join">Stack each weather variable and join</h4>
+<p>Here, I stack each weather dataframe into one and join all three together.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># FUNCTION for average monthly temperature for each city</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>daily_to_monthly_temp <span class="ot">&lt;-</span> <span class="cf">function</span>(daily_avg_temp) {</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    monthly_temp <span class="ot">&lt;-</span> daily_avg_temp <span class="sc">|&gt;</span> </span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">year</span>(time), <span class="at">month =</span> <span class="fu">month</span>(time)) <span class="sc">|&gt;</span> </span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(year, month) <span class="sc">|&gt;</span> </span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">monthly_avg_temp =</span> <span class="fu">mean</span>(temperature_2m_mean_c, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    monthly_temp</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Monthly average temperature in each city</span></span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>krakow_monthly_temp <span class="ot">&lt;-</span> <span class="fu">daily_to_monthly_temp</span>(krakow_daily_temp)</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>warsaw_monthly_temp <span class="ot">&lt;-</span> <span class="fu">daily_to_monthly_temp</span>(warsaw_daily_temp)</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>gdansk_monthly_temp <span class="ot">&lt;-</span> <span class="fu">daily_to_monthly_temp</span>(gdansk_daily_temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Stacking all city wind dataframes into one</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>monthly_calm <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Krakow =</span> krakow_monthly_calm,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Warsaw =</span> warsaw_monthly_calm,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Gdansk =</span> gdansk_monthly_calm,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">.id =</span> <span class="st">"city"</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Stacking all city temperature dataframes into one</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>monthly_temp <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">Krakow =</span> krakow_monthly_temp,</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">Warsaw =</span> warsaw_monthly_temp,</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">Gdansk =</span> gdansk_monthly_temp,</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">.id =</span> <span class="st">"city"</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Joining PM2.5 dataframe with all weather dataframes </span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>monthly_all <span class="ot">&lt;-</span> monthly_pm <span class="sc">|&gt;</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(monthly_calm,     <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"city"</span>, <span class="st">"year"</span>, <span class="st">"month"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(monthly_temp,     <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"city"</span>, <span class="st">"year"</span>, <span class="st">"month"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
-<section id="stacking-each-variable-and-joining" class="level3">
-<h3 class="anchored" data-anchor-id="stacking-each-variable-and-joining">Stacking each variable and joining</h3>
+<section id="set-up-analysis-variables" class="level3">
+<h3 class="anchored" data-anchor-id="set-up-analysis-variables">Set up analysis variables</h3>
+<p>To prepare the data for modeling, I added multiple variables to the monthly dataset: a date for each month (for plotting), the number of months since the ban (<code>time</code>, with September 2019 = 0), a categorical for whether the month falls after the ban (<code>post</code>), and season. I also set Kraków and spring to be the reference variables in the models.</p>
+<p>One row of this analysis dataset represents one month for one city, with all the variables corresponding to that city-month.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Stacking all city wind dataframes into one</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>monthly_calm <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Krakow =</span> krakow_monthly_calm,</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Warsaw =</span> warsaw_monthly_calm,</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Gdansk =</span> gdansk_monthly_calm,</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">.id =</span> <span class="st">"city"</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Stacking all city humidity dataframes into one</span></span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>monthly_humidity <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">Krakow =</span> krakow_monthly_humidity,</span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">Warsaw =</span> warsaw_monthly_humidity,</span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">Gdansk =</span> gdansk_monthly_humidity,</span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">.id =</span> <span class="st">"city"</span></span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Stacking all city temperature dataframes into one</span></span>
-<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>monthly_temp <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
-<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">Krakow =</span> krakow_monthly_temp,</span>
-<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">Warsaw =</span> warsaw_monthly_temp,</span>
-<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">Gdansk =</span> gdansk_monthly_temp,</span>
-<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">.id =</span> <span class="st">"city"</span></span>
-<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Joining PM2.5 dataframe with all weather dataframes </span></span>
-<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>monthly_all <span class="ot">&lt;-</span> monthly_pm <span class="sc">|&gt;</span></span>
-<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(monthly_calm,     <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"city"</span>, <span class="st">"year"</span>, <span class="st">"month"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(monthly_humidity, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"city"</span>, <span class="st">"year"</span>, <span class="st">"month"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(monthly_temp,     <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"city"</span>, <span class="st">"year"</span>, <span class="st">"month"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Date of ban in Kraków</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>ban_date <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(<span class="st">"2019-09-01"</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Add columns to make analysis easier</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>monthly_all <span class="ot">&lt;-</span> monthly_all <span class="sc">|&gt;</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">month_start =</span> <span class="fu">make_date</span>(year, month, <span class="dv">1</span>), <span class="co"># combine year and month to plot time easier</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">time =</span> <span class="fu">interval</span>(ban_date, month_start) <span class="sc">%/%</span> <span class="fu">months</span>(<span class="dv">1</span>), <span class="co"># months since the ban: Sept 2019 = 0</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">post =</span> <span class="fu">as.integer</span>(month_start <span class="sc">&gt;=</span> ban_date),</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">city =</span> <span class="fu">factor</span>(city, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Krakow"</span>, <span class="st">"Warsaw"</span>, <span class="st">"Gdansk"</span>)),</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">season =</span> <span class="fu">case_when</span>(month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">1</span>, <span class="dv">2</span>) <span class="sc">~</span> <span class="st">"Winter"</span>,</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>                       month <span class="sc">%in%</span> <span class="dv">3</span><span class="sc">:</span><span class="dv">5</span>         <span class="sc">~</span> <span class="st">"Spring"</span>,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>                       month <span class="sc">%in%</span> <span class="dv">6</span><span class="sc">:</span><span class="dv">8</span>         <span class="sc">~</span> <span class="st">"Summer"</span>,</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>                       month <span class="sc">%in%</span> <span class="dv">9</span><span class="sc">:</span><span class="dv">11</span>        <span class="sc">~</span> <span class="st">"Fall"</span>),</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">season =</span> <span class="fu">factor</span>(season, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Spring"</span>, <span class="st">"Summer"</span>, <span class="st">"Fall"</span>, <span class="st">"Winter"</span>)),</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">month_name =</span> <span class="fu">factor</span>(month.abb[month], <span class="at">levels =</span> month.abb),   <span class="co"># Jan, Feb, etc. in calendar order</span></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 </section>
 <section id="exploratory-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="exploratory-analysis">Exploratory Analysis</h2>
-<section id="set-up-analysis-variables" class="level3">
-<h3 class="anchored" data-anchor-id="set-up-analysis-variables">Set up analysis variables</h3>
+<section id="pm2.5-over-time" class="level3">
+<h3 class="anchored" data-anchor-id="pm2.5-over-time">PM2.5 over time</h3>
+<p>As a first look, the graph below shows the trend of PM2.5 from 2011 to 2025 in Kraków, Warsaw, and Gdańsk. The dashed line marks September 2019, when Kraków’s ban on solid-fuel burning took effect.</p>
+<p>PM2.5 declined over this time period in all three cities. This analysis aims to determine whether Kraków’s PM2.5 fell more after the ban than would be expected from its existing downward trend, the weather, and the changes seen in Warsaw and Gdańsk over the same period.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Date of ban in Krakow</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>ban_date <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(<span class="st">"2019-09-01"</span>)</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Add columns to make analysis easier</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>monthly_all <span class="ot">&lt;-</span> monthly_all <span class="sc">|&gt;</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">month_start =</span> <span class="fu">make_date</span>(year, month, <span class="dv">1</span>), <span class="co"># combine year and month to plot time easier</span></span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">time =</span> <span class="fu">interval</span>(ban_date, month_start) <span class="sc">%/%</span> <span class="fu">months</span>(<span class="dv">1</span>), <span class="co"># months since the ban: Sept 2019 = 0</span></span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">post =</span> <span class="fu">as.integer</span>(month_start <span class="sc">&gt;=</span> ban_date),</span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">city =</span> <span class="fu">factor</span>(city, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Krakow"</span>, <span class="st">"Warsaw"</span>, <span class="st">"Gdansk"</span>)),</span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">season =</span> <span class="fu">case_when</span>(month <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">1</span>, <span class="dv">2</span>) <span class="sc">~</span> <span class="st">"Winter"</span>,</span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>                       month <span class="sc">%in%</span> <span class="dv">3</span><span class="sc">:</span><span class="dv">5</span>         <span class="sc">~</span> <span class="st">"Spring"</span>,</span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>                       month <span class="sc">%in%</span> <span class="dv">6</span><span class="sc">:</span><span class="dv">8</span>         <span class="sc">~</span> <span class="st">"Summer"</span>,</span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>                       month <span class="sc">%in%</span> <span class="dv">9</span><span class="sc">:</span><span class="dv">11</span>        <span class="sc">~</span> <span class="st">"Fall"</span>),</span>
-<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">season =</span> <span class="fu">factor</span>(season, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Spring"</span>, <span class="st">"Summer"</span>, <span class="st">"Fall"</span>, <span class="st">"Winter"</span>)),</span>
-<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">month_name =</span> <span class="fu">factor</span>(month.abb[month], <span class="at">levels =</span> month.abb),   <span class="co"># Jan, Feb, etc. in calendar order</span></span>
-<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<p><strong>PM2.5 vs.&nbsp;Humidity: Krakow 2011-2025</strong></p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>monthly_all <span class="sc">|&gt;</span> <span class="fu">filter</span>(city <span class="sc">==</span> <span class="st">"Krakow"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> monthly_humidity_pct, <span class="at">y =</span> pm25, <span class="at">color =</span> season)) <span class="sc">+</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span>  <span class="st">"% humidity in month"</span>,</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"PM2.5 (µg/m³)"</span>,</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="st">"Season"</span></span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">group =</span> season), <span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>monthly_all <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year, city) <span class="sc">|&gt;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">avg_yearly_pm25 =</span> <span class="fu">mean</span>(pm25, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(year, avg_yearly_pm25, <span class="at">color =</span> city)) <span class="sc">+</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">2019</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span>  <span class="st">"Year"</span>,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"PM2.5 (µg/m³)"</span>,</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="st">"City"</span>,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Figure 1: PM2.5 vs. Year (2011-2025)"</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="blog-post_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><strong>PM2.5 vs.&nbsp;Temperature by Season: Krakow 2011-2025</strong></p>
+</section>
+<section id="distribution-of-pm2.5" class="level3">
+<h3 class="anchored" data-anchor-id="distribution-of-pm2.5">Distribution of PM2.5</h3>
+<p>As seen in the histograms below, monthly PM2.5 is very right-skewed in all three cities. Most months fall in a narrow range of low PM2.5 values, with a long tail of months with high PM2.5. Gdańsk has the lowest and most concentrated values, Warsaw’s are slightly higher and a little more spread out, and Kraków has the most spread out distribution. There are no negative PM2.5 values.</p>
+<p>These features (positive PM2.5 values, right skew, and spread that increases with the mean) are reason for the Gamma regression used later on.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>monthly_all <span class="sc">|&gt;</span> <span class="fu">filter</span>(city <span class="sc">==</span> <span class="st">"Krakow"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> monthly_avg_temp, <span class="at">y =</span> pm25, <span class="at">color =</span> season)) <span class="sc">+</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span>  <span class="st">"Temperature (°C)"</span>,</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"PM2.5 (µg/m³)"</span>,</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="st">"Season"</span></span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">group =</span> season), <span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>monthly_all <span class="sc">|&gt;</span> </span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> pm25)) <span class="sc">+</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_histogram</span>(<span class="at">fill =</span> <span class="st">"cornflowerblue"</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span>city) <span class="sc">+</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"PM2.5 Concentration (µg/m³)"</span>,</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Number of months"</span>,</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Figure 2: Winter Monthly PM2.5 Concentration in Polish Cities (2011-2025)"</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="blog-post_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="statistical-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="statistical-analysis">Statistical Analysis</h2>
+<section id="interrupted-time-series-with-a-gamma-glm" class="level3">
+<h3 class="anchored" data-anchor-id="interrupted-time-series-with-a-gamma-glm">Interrupted time series with a Gamma GLM</h3>
+<p>An interrupted time series (ITS) tests whether a trend changes after a specific event. Here, I use it to test whether Kraków’s PM2.5 began falling faster after the September 2019 ban than it had been before. I fit the same model to Warsaw and Gdańsk, both of which had no ban, to see whether any change was specific to Kraków or happened across Poland.</p>
+<p>Each model estimates the PM2.5 trend before September 2019 and how much that trend changed afterwards, accounting for each month’s proportion of calm-wind days, average temperature, and season. To plot a single trend line for Kraków, Warsaw, and Gdańsk, each city’s calm-wind proportion and temperature were held at the dataset mean, in fall months.</p>
+<p>The <code>post</code> coefficient was excluded from the formula to make the fitted trend continuous at September 2019, so that there is no sudden jump in PM2.5 concentrations. This reflects realistically as well, since we would expect PM2.5 levels to gradually decrease after a solid-fuel ban as homes begin replacing their wood and coal boilers over time, instead of PM2.5 immediately dropping overnight.</p>
+<p>I fit the ITS as a Gamma generalized linear model (GLM) with a log link, rather than as an ordinary linear regression. A Gamma GLM works for PM2.5 because concentrations are always positive, continuous, and right-skewed, and the spread grows with the mean, as shown in the histograms above. The log link allows for predicted PM2.5 to always remain positive and it means that each coefficient can be read as a percent change.</p>
+<p>The model is:</p>
+<p><span class="math display">\[
+\text{PM2.5}_t \sim \text{Gamma}(\mu_t, \alpha)
+\]</span></p>
+<p><span class="math display">\[
+\log(\mu_t) = \beta_0 + \beta_1\,t + \beta_2\,(t \times \text{Post}_t)
++ \beta_3\,\text{Calm}_t + \beta_4\,\text{Temp}_t
++ \beta_5\,\text{Summer}_t + \beta_6\,\text{Fall}_t + \beta_7\,\text{Winter}_t
+\]</span></p>
+<p>The variables and coefficients of the ITS model are defined below:</p>
+<table class="caption-top table">
+<caption>Variables in the ITS model</caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\text{PM2.5}_t\)</span></td>
+<td>Observed mean PM2.5 concentration (µg/m³) in month <span class="math inline">\(t\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mu_t\)</span></td>
+<td>Expected PM2.5 (µg/m³) predicted by the model, in month <span class="math inline">\(t\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\alpha\)</span></td>
+<td>The shape parameter, which controls how spread out PM2.5 is around <span class="math inline">\(\mu_t\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(t\)</span></td>
+<td>Months since the ban. <span class="math inline">\(t = 0\)</span> is September 2019 (January 2011 = −104, December 2025 = 75)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\text{Post}_t\)</span></td>
+<td>1 if month <span class="math inline">\(t\)</span> is September 2019 or later, 0 otherwise</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\text{Calm}_t\)</span></td>
+<td>Proportion of days in month <span class="math inline">\(t\)</span> with mean wind speed &lt; 2 m/s</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\text{Temp}_t\)</span></td>
+<td>Mean temperature (°C) in month <span class="math inline">\(t\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\text{Summer}_t\)</span>, <span class="math inline">\(\text{Fall}_t\)</span>, <span class="math inline">\(\text{Winter}_t\)</span></td>
+<td>1 if month <span class="math inline">\(t\)</span> is in that season, 0 otherwise (spring is the reference)</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<p>Because the model uses a log link, each coefficient converts to a percent change per year in PM2.5 as <span class="math inline">\((e^{\beta} - 1) \times 100\)</span> per month and <span class="math inline">\((e^{12\beta} - 1) \times 100\)</span> per year.</p>
+<table class="caption-top table">
+<caption>Coefficients in the ITS model</caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Coefficient</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\beta_0\)</span></td>
+<td>Log of the expected PM2.5 at <span class="math inline">\(t = 0\)</span> in a spring month at 0°C with no calm-wind days (<span class="math inline">\(e^{\beta_0}\)</span> has units µg/m³)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\beta_1\)</span></td>
+<td>Monthly percentage trend in PM2.5 <em>before</em> the ban</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\beta_2\)</span></td>
+<td>Change in the monthly percentage trend after the ban (post-ban trend: <span class="math inline">\(\beta_1 + \beta_2\)</span>)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\beta_3\)</span></td>
+<td>Percent change in PM2.5 when the calm-wind day proportion goes from 0 to 1</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\beta_4\)</span></td>
+<td>Percent change in PM2.5 per 1°C warmer</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\beta_5, \beta_6, \beta_7\)</span></td>
+<td>Percent difference from spring, at the same temperature and calm-wind day proportion</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+</section>
+<section id="hypotheses" class="level3">
+<h3 class="anchored" data-anchor-id="hypotheses">Hypotheses</h3>
+<p><em>For each city</em>:</p>
+<ul>
+<li><span class="math inline">\(H_0\)</span>: <span class="math inline">\(\beta_2 = 0\)</span>. There is no change in the monthly trend in PM2.5 after September 2019.</li>
+<li><span class="math inline">\(H_A\)</span>: <span class="math inline">\(\beta_2 \neq 0\)</span>. There is a change in the monthly trend in PM2.5 after September 2019.</li>
+</ul>
+<p><em>Comparing the cities</em>:</p>
+<ul>
+<li><span class="math inline">\(H_0\)</span>: <span class="math inline">\(\beta_{2, \text{Kraków}} = \beta_{2, \text{Warsaw}} = \beta_{2, \text{Gdańsk}}\)</span>. All three cities’ monthly PM2.5 trends changed by the same amount.</li>
+<li><span class="math inline">\(H_A\)</span>: <span class="math inline">\(\beta_{2, \text{Kraków}}\)</span> is more negative than <span class="math inline">\(\beta_{2, \text{Warsaw}}\)</span> and <span class="math inline">\(\beta_{2, \text{Gdańsk}}\)</span>. Kraków’s PM2.5 began falling faster after September 2019 than PM2.5 in the comparison cities.</li>
+</ul>
+</section>
+<section id="results" class="level3">
+<h3 class="anchored" data-anchor-id="results">Results</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Data for each city</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>krakow <span class="ot">&lt;-</span> monthly_all <span class="sc">|&gt;</span> <span class="fu">filter</span>(city <span class="sc">==</span> <span class="st">"Krakow"</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>warsaw <span class="ot">&lt;-</span> monthly_all <span class="sc">|&gt;</span> <span class="fu">filter</span>(city <span class="sc">==</span> <span class="st">"Warsaw"</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>gdansk <span class="ot">&lt;-</span> monthly_all <span class="sc">|&gt;</span> <span class="fu">filter</span>(city <span class="sc">==</span> <span class="st">"Gdansk"</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co"># ITS formula</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>its_formula_glm <span class="ot">&lt;-</span> pm25 <span class="sc">~</span> time <span class="sc">+</span> time<span class="sc">:</span>post <span class="sc">+</span> prop_calm_days <span class="sc">+</span> monthly_avg_temp <span class="sc">+</span> season</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit Gamma GLM to each city</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>its_krakow_glm <span class="ot">&lt;-</span> <span class="fu">glm</span>(its_formula_glm, <span class="at">family =</span> <span class="fu">Gamma</span>(<span class="at">link =</span> <span class="st">"log"</span>), <span class="at">data =</span> krakow)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>its_warsaw_glm <span class="ot">&lt;-</span> <span class="fu">glm</span>(its_formula_glm, <span class="at">family =</span> <span class="fu">Gamma</span>(<span class="at">link =</span> <span class="st">"log"</span>), <span class="at">data =</span> warsaw)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>its_gdansk_glm <span class="ot">&lt;-</span> <span class="fu">glm</span>(its_formula_glm, <span class="at">family =</span> <span class="fu">Gamma</span>(<span class="at">link =</span> <span class="st">"log"</span>), <span class="at">data =</span> gdansk)</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Prediction grids and predictions for each city</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>pm25_grid_krakow <span class="ot">&lt;-</span> <span class="fu">pred_grid</span>(krakow) </span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>pm25_grid_warsaw <span class="ot">&lt;-</span> <span class="fu">pred_grid</span>(warsaw)</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>pm25_grid_gdansk <span class="ot">&lt;-</span> <span class="fu">pred_grid</span>(gdansk)</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Predictions for each city</span></span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>pm25_pred_krakow <span class="ot">&lt;-</span> pm25_grid_krakow <span class="sc">|&gt;</span> </span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pm25 =</span> <span class="fu">predict</span>(its_krakow_glm, <span class="at">newdata =</span> pm25_grid_krakow, <span class="at">type =</span> <span class="st">"response"</span>))</span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>pm25_pred_warsaw <span class="ot">&lt;-</span> pm25_grid_warsaw <span class="sc">|&gt;</span> </span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pm25 =</span> <span class="fu">predict</span>(its_warsaw_glm, <span class="at">newdata =</span> pm25_grid_warsaw, <span class="at">type =</span> <span class="st">"response"</span>))</span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>pm25_pred_gdansk <span class="ot">&lt;-</span> pm25_grid_gdansk <span class="sc">|&gt;</span> </span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pm25 =</span> <span class="fu">predict</span>(its_gdansk_glm, <span class="at">newdata =</span> pm25_grid_gdansk, <span class="at">type =</span> <span class="st">"response"</span>))</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Stack all predicition tibbles into one</span></span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>city_preds <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">Krakow =</span> pm25_pred_krakow,</span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">Warsaw =</span> pm25_pred_warsaw,</span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">Gdansk =</span> pm25_pred_gdansk,</span>
+<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">.id =</span> <span class="st">"city"</span></span>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> </span>
+<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">city =</span> <span class="fu">factor</span>(city, <span class="fu">c</span>(<span class="st">"Krakow"</span>, <span class="st">"Warsaw"</span>, <span class="st">"Gdansk"</span>))) <span class="co"># keeping the same order</span></span>
+<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize the model across time for a given set of predictor values (typical values)</span></span>
+<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(city_preds, <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> pm25, <span class="at">color =</span> city, <span class="at">linetype =</span> <span class="fu">factor</span>(post))) <span class="sc">+</span></span>
+<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Months since September 2019"</span>,</span>
+<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Mean PM2.5 (µg/m³)"</span>,</span>
+<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"City"</span>,</span>
+<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">"Period"</span>,</span>
+<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Figure 3: Fitted PM2.5 trends before and after September 2019, by city"</span></span>
+<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb15-48"><a href="#cb15-48" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
+<span id="cb15-49"><a href="#cb15-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(</span>
+<span id="cb15-50"><a href="#cb15-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"0"</span> <span class="ot">=</span> <span class="st">"solid"</span>, <span class="st">"1"</span> <span class="ot">=</span> <span class="st">"dashed"</span>),</span>
+<span id="cb15-51"><a href="#cb15-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"0"</span> <span class="ot">=</span> <span class="st">"Before Sept 2019"</span>, <span class="st">"1"</span> <span class="ot">=</span> <span class="st">"After Sept 2019"</span>)</span>
+<span id="cb15-52"><a href="#cb15-52" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb15-53"><a href="#cb15-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="blog-post_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-tbl-cap="ITS results: change in PM2.5 trend after September 2019, by city">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ITS results dataframe</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>its_results <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">its_row</span>(<span class="st">"Krakow"</span>, its_krakow_glm),</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">its_row</span>(<span class="st">"Warsaw"</span>, its_warsaw_glm),</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">its_row</span>(<span class="st">"Gdansk"</span>, its_gdansk_glm)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Print table</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(its_results, </span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">align =</span> <span class="st">"c"</span>,</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>             <span class="at">row.names =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"City"</span>,</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"$</span><span class="sc">\\</span><span class="st">beta_2$ (log scale)"</span>,</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"Change in trend (% per year)"</span>,</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"95% CI (% per year)"</span>,</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"p-value"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>ITS results: change in PM2.5 trend after September 2019, by city</caption>
+<colgroup>
+<col style="width: 8%">
+<col style="width: 25%">
+<col style="width: 32%">
+<col style="width: 23%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">City</th>
+<th style="text-align: center;"><span class="math inline">\(\beta_2\)</span> (log scale)</th>
+<th style="text-align: center;">Change in trend (% per year)</th>
+<th style="text-align: center;">95% CI (% per year)</th>
+<th style="text-align: center;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Krakow</td>
+<td style="text-align: center;">-0.0065</td>
+<td style="text-align: center;">-7.5</td>
+<td style="text-align: center;">-10.6 to -4.2</td>
+<td style="text-align: center;">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Warsaw</td>
+<td style="text-align: center;">-0.0011</td>
+<td style="text-align: center;">-1.4</td>
+<td style="text-align: center;">-4.3 to 1.6</td>
+<td style="text-align: center;">0.372</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Gdansk</td>
+<td style="text-align: center;">0.0007</td>
+<td style="text-align: center;">0.9</td>
+<td style="text-align: center;">-3.4 to 5.3</td>
+<td style="text-align: center;">0.695</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><br></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot CIs for time:post coefficient</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>time_post_coefs <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(its_krakow_glm)[<span class="st">"time:post"</span>],</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(its_warsaw_glm)[<span class="st">"time:post"</span>],</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(its_gdansk_glm)[<span class="st">"time:post"</span>]</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Create tibble of each city's time:post estimate and CIs</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>time_post_cis <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">confint</span>(its_krakow_glm, <span class="st">"time:post"</span>),</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">confint</span>(its_warsaw_glm, <span class="st">"time:post"</span>),</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">confint</span>(its_gdansk_glm, <span class="st">"time:post"</span>)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> </span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_names</span>(<span class="fu">c</span>(<span class="st">"time_post_lwr"</span>, <span class="st">"time_post_upr"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">city =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"Krakow"</span>, <span class="st">"Warsaw"</span>, <span class="st">"Gdansk"</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Krakow"</span>, <span class="st">"Warsaw"</span>, <span class="st">"Gdansk"</span>)), <span class="co"># keeping the same order</span></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">time_post_est =</span> time_post_coefs)</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot CIs</span></span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(time_post_cis, <span class="fu">aes</span>(<span class="at">x =</span> time_post_est, <span class="at">xmin =</span> time_post_lwr, <span class="at">xmax =</span> time_post_upr, <span class="at">y =</span> city, <span class="at">color =</span> city)) <span class="sc">+</span></span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_pointrange</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_discrete</span>(<span class="at">limits =</span> rev) <span class="sc">+</span></span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Change in monthly PM2.5 trend after September 2019 (log scale)"</span>,</span>
+<span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="cn">NULL</span>,</span>
+<span id="cb17-27"><a href="#cb17-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Figure 4: Change in PM2.5 trend after September 2019, by city"</span></span>
+<span id="cb17-28"><a href="#cb17-28" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb17-29"><a href="#cb17-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -722,388 +897,94 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p><strong>Analysis</strong>:</p>
-<ul>
-<li><p><strong>Winter</strong>: The coldest months have much more PM2.5 (when people heat their homes the most). Also has the steepest (negative) slope.</p></li>
-<li><p><strong>Spring and Fall</strong>: The moderate temperature months have moderate negative slopes that are nearly identical. Makes sense because they’re both partial heating seasons.</p></li>
-<li><p><strong>Summer</strong>: The slope is slightly positive. Temperature has almost no effect on PM2.5 without heating.</p></li>
-<li><p>The points in colder months are also much more spread out. PM2.5 ranges from about 20 to 100, indicating that temperature alone doesn’t explain winter smog.</p></li>
-</ul>
-<p><strong>PM2.5 vs.&nbsp;Year - Krakow</strong></p>
-<p>As a preliminary analysis, we look at the trend of PM2.5 from 2011 to 2025 in Gdansk, Krakow, and Warsaw. The dashed line represents the solid-fuel ban that happened in 2019.</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>monthly_all <span class="sc">|&gt;</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year, city) <span class="sc">|&gt;</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">avg_yearly_pm25 =</span> <span class="fu">mean</span>(pm25, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(year, avg_yearly_pm25, <span class="at">color =</span> city)) <span class="sc">+</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">2019</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span>  <span class="st">"Year"</span>,</span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"PM2.5 (µg/m³)"</span>,</span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="st">"City"</span>,</span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"PM2.5 vs. Year (2011-2025)"</span></span>
-<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p><strong>PM2.5 vs.&nbsp;Temperature in Krakow Before &amp; After the Ban</strong></p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>monthly_all <span class="sc">|&gt;</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(city <span class="sc">==</span> <span class="st">"Krakow"</span>, season <span class="sc">==</span> <span class="st">"Winter"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">period =</span> <span class="fu">if_else</span>(month_start <span class="sc">&gt;=</span> ban_date, <span class="st">"After ban"</span>, <span class="st">"Before ban"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(monthly_avg_temp, pm25, <span class="at">color =</span> period)) <span class="sc">+</span></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span>  <span class="st">"Temperature (°C)"</span>,</span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"PM2.5 (µg/m³)"</span>,</span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="st">"Period"</span>,</span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Winter PM2.5 vs. Temperature, Before and After the Ban"</span></span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p><strong>Analysis</strong>:</p>
-<p>Regardless of the time period before or after the ban, an increase in temperature corresponds to a decrease in PM2.5. This could mean that warmer days require less residential heating, corresponding to a lower PM2.5 concentration.</p>
-<p>Additionally, before the solid-fuel ban in 2019, PM2.5 concentrations were overall greater than after the ban. At the same temperature, post-ban winters are much cleaner. Post-ban winters were also typically warmer. Warmer winters alone would lower PM2.5 because they would require less home heating.</p>
-<p><strong>NOTE</strong>: Can’t forget that other things also changed around 2019 - the <a href="https://www.gov.pl/web/climate/clean-air-20-programme-launched">new national “Clean Air” Programme</a> (May 15, 2020), the station switch for Krakow in 2020-2022, and COVID in 2020.</p>
-<p>Now comparing all three cities:</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>monthly_all <span class="sc">|&gt;</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(season <span class="sc">==</span> <span class="st">"Winter"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">period =</span> <span class="fu">if_else</span>(month_start <span class="sc">&gt;=</span> ban_date, <span class="st">"After ban"</span>, <span class="st">"Before ban"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(monthly_avg_temp, pm25, <span class="at">color =</span> period)) <span class="sc">+</span></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>city) <span class="sc">+</span></span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span>  <span class="st">"Temperature (°C)"</span>,</span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"PM2.5 (µg/m³)"</span>,</span>
-<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="st">"Period"</span>,</span>
-<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Winter PM2.5 vs. Temperature, Before and After the Ban"</span></span>
-<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p><strong>Analysis</strong>:</p>
-<p>All three cities improved, so part of the drop is a national trend: the “Clean Air” Programme, warmer winters, COVID.</p>
-<p>Krakow improved far more - there was a greater drop in PM2.5.</p>
-</section>
-<section id="distribution-of-pm2.5" class="level3">
-<h3 class="anchored" data-anchor-id="distribution-of-pm2.5">Distribution of PM2.5</h3>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>monthly_all <span class="sc">|&gt;</span> <span class="fu">filter</span>(season <span class="sc">==</span> <span class="st">"Winter"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> pm25, <span class="at">color =</span> <span class="st">"city"</span>)) <span class="sc">+</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_histogram</span>(<span class="at">fill =</span> <span class="st">"cornflowerblue"</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span>city) <span class="sc">+</span></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"PM2.5 Concentration (µg/m³)"</span>,</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Average Daily PM2.5 Concentration in Polish Cities (2011-2025)"</span></span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-</section>
-<section id="statistical-analysis" class="level2">
-<h2 class="anchored" data-anchor-id="statistical-analysis">Statistical Analysis</h2>
-<section id="compare-city-and-season-groups-anova" class="level3">
-<h3 class="anchored" data-anchor-id="compare-city-and-season-groups-anova">Compare city and season groups (ANOVA)</h3>
-<p>Question: Do mean PM2.5 levels differ between cities and seasons, and is Krakow’s winter especially bad?</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>city_season <span class="ot">&lt;-</span> <span class="fu">lm</span>(pm25 <span class="sc">~</span> city <span class="sc">*</span> season, monthly_all)</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(city_season)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>Analysis of Variance Table
-
-Response: pm25
-             Df Sum Sq Mean Sq F value    Pr(&gt;F)    
-city          2  17541  8770.4  81.558 &lt; 2.2e-16 ***
-season        3  23259  7752.8  72.095 &lt; 2.2e-16 ***
-city:season   6   7153  1192.1  11.086  1.17e-11 ***
-Residuals   527  56671   107.5                      
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
-</div>
-</div>
-<p><strong>Analysis</strong>:</p>
-<p>All terms in the ANOVA output (city, season, and city:season) have large F statistics and very small p-values. Therefore, city and season each have a significant effect on monthly PM2.5 levels and the interaction of the two is significant as well. It means that the effect of season depends on the city. Winter causes PM2.5 levels to increase more in Krakow than in Warsaw or Gdansk. This is also shown in the interaction plot below.</p>
-<p><strong>Plot the interaction</strong></p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>monthly_all <span class="sc">|&gt;</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(city, season) <span class="sc">|&gt;</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">mean_pm25 =</span> <span class="fu">mean</span>(pm25, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(season, mean_pm25, <span class="at">color =</span> city, <span class="at">group =</span> city)) <span class="sc">+</span></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Season"</span>, </span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Mean PM2.5 (µg/m³)"</span>, </span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"City"</span>,</span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Mean PM2.5 Concentrations per Season per City (2011-2025)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p><strong>Analysis</strong>:</p>
-<p>In summer, all three cities had similar PM2.5 levels, ranging from about 9-14 µg/m³. In winter, they diverged greatly. Krakow’s average PM2.5 concentration rose to about 46 µg/m³ (more than three times the summer levels), while Warsaw and Gdansk rose to about 25 and 18 µg/m³ (about double the summer levels). This gap in the winter points to residential heating which is the target of Krakow’s 2019 ban.</p>
-</section>
-<section id="simple-linear-regression" class="level3">
-<h3 class="anchored" data-anchor-id="simple-linear-regression">Simple linear regression</h3>
-<p><strong>PM2.5 ~ temperature</strong></p>
-<p><em>Question: In Krakow’s winter months, how much does PM2.5 drop as temperature increases?</em> <span class="math display">\[
-\text{PM2.5} = \beta_0 + \beta_1\text{temperature} + \epsilon, \epsilon \sim Normal(0,\sigma)
-\]</span></p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>krakow_winter <span class="ot">&lt;-</span> monthly_all <span class="sc">|&gt;</span> </span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(city <span class="sc">==</span> <span class="st">"Krakow"</span>, season <span class="sc">==</span> <span class="st">"Winter"</span>)</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>temp_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(pm25 <span class="sc">~</span> monthly_avg_temp, krakow_winter)</span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(temp_lm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = pm25 ~ monthly_avg_temp, data = krakow_winter)
-
-Residuals:
-    Min      1Q  Median      3Q     Max 
--25.323 -13.101  -4.441  11.412  42.007 
-
-Coefficients:
-                 Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)        48.909      2.642  18.512  &lt; 2e-16 ***
-monthly_avg_temp   -5.767      1.014  -5.689 1.03e-06 ***
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-Residual standard error: 17.31 on 43 degrees of freedom
-Multiple R-squared:  0.4294,    Adjusted R-squared:  0.4162 
-F-statistic: 32.36 on 1 and 43 DF,  p-value: 1.035e-06</code></pre>
-</div>
-</div>
-<p><strong>Analysis</strong>: <span class="math display">\[
-\text{PM2.5} = 48.91 - 5.77\text{temperature} + \epsilon, \epsilon \sim Normal(0,\sigma)
-\]</span></p>
-<p>For Krakow winters, temperature had a significant negative relationship with PM2.5 (<span class="math inline">\(\beta_1\)</span> = -5.767 µg/m³ per 1°C, p &lt; 0.001). On average, each 1°C increase in monthly temperature caused PM2.5 levels to drop by about 5.8 µg/m³.</p>
-</section>
-<section id="multiple-regression-with-an-interaction" class="level3">
-<h3 class="anchored" data-anchor-id="multiple-regression-with-an-interaction">Multiple regression with an interaction</h3>
-<p><strong>PM2.5 ~ temperature x period</strong></p>
-<p><em>Question: How did the temperature slope change after the ban?</em></p>
-<p><span class="math display">\[
-\text{PM2.5} = \beta_0 + \beta_1\text{temperature} + \beta_2\text{Post} + \beta_3(\text{temp}\times\text{Post}) + \epsilon, \epsilon \sim Normal(0,\sigma)
-\]</span> *</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>temp_period_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(pm25 <span class="sc">~</span> monthly_avg_temp <span class="sc">*</span> post, krakow_winter)</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(temp_period_lm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = pm25 ~ monthly_avg_temp * post, data = krakow_winter)
-
-Residuals:
-    Min      1Q  Median      3Q     Max 
--25.251  -9.045  -1.081  11.261  30.455 
-
-Coefficients:
-                      Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)             57.872      2.627  22.027  &lt; 2e-16 ***
-monthly_avg_temp        -4.759      0.968  -4.916 1.47e-05 ***
-post                   -25.634      4.763  -5.382 3.26e-06 ***
-monthly_avg_temp:post    1.972      1.888   1.044    0.302    
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-Residual standard error: 13.37 on 41 degrees of freedom
-Multiple R-squared:  0.6755,    Adjusted R-squared:  0.6517 
-F-statistic: 28.45 on 3 and 41 DF,  p-value: 4.136e-10</code></pre>
-</div>
-</div>
-<p><span class="math display">\[
-\text{PM2.5} = 57.87 - 4.76\text{Temperature} - 25.63\text{Post} + 1.97(\text{temp}\times\text{Post}) + \epsilon, \epsilon \sim Normal(0,\sigma)
-\]</span></p>
-<p>For Krakow winters, both temperature and period had significant effects on PM2.5. Before the ban, each 1°C increase in monthly temperature was associated with a decrease in PM2.5 by about 4.8 µg/m³ (p &lt; 0.001), while after the ban it was associated with a decrease in PM2.5 by about 26 µg/m³ (p &lt; 0.001). The temperature slope appeared flatter after the ban (as seen in the graph below), but this change was not statistically significant (p = 0.3).</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>krakow_winter <span class="sc">|&gt;</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">period =</span> <span class="fu">factor</span>(post, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Before ban"</span>, <span class="st">"After ban"</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> monthly_avg_temp, <span class="at">y =</span> pm25, <span class="at">color =</span> period)) <span class="sc">+</span></span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Mean monthly temperature (°C)"</span>,</span>
-<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"PM2.5 (µg/m³)"</span>,</span>
-<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="cn">NULL</span>,</span>
-<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Krakow winter PM2.5 vs. temperature, before and after the 2019 ban"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-25-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="interrupted-time-series-its-for-krakow" class="level3">
-<h3 class="anchored" data-anchor-id="interrupted-time-series-its-for-krakow">Interrupted time series (ITS) for Krakow</h3>
-<p>With September 2019 being time = 0.</p>
-<p><strong>PM2.5 ~ time * post + prop_calm_days + monthly_avg_temp</strong></p>
-<p><em>Question: Did Krakow’s PM2.5 trend change at the ban, after accounting for season and weather?</em></p>
-<p>NOTE: Originally included season and humidity but it made it complicated, plus both of those kind of overlap with temperature.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># New dataframe for just Krakow</span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>krakow <span class="ot">&lt;-</span> monthly_all <span class="sc">|&gt;</span> </span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(city <span class="sc">==</span> <span class="st">"Krakow"</span>)</span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Add weather variables</span></span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>its <span class="ot">&lt;-</span> <span class="fu">lm</span>(pm25 <span class="sc">~</span> time <span class="sc">*</span> post <span class="sc">+</span> prop_calm_days <span class="sc">+</span> monthly_avg_temp, <span class="at">data =</span> krakow)</span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(its)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = pm25 ~ time * post + prop_calm_days + monthly_avg_temp, 
-    data = krakow)
-
-Residuals:
-    Min      1Q  Median      3Q     Max 
--19.890  -7.545  -2.135   5.384  44.139 
-
-Coefficients:
-                 Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)      42.22106    2.53519  16.654  &lt; 2e-16 ***
-time             -0.04973    0.03459  -1.438    0.152    
-post             -4.57581    3.10912  -1.472    0.143    
-prop_calm_days   26.29080    6.37404   4.125 5.74e-05 ***
-monthly_avg_temp -1.89328    0.10549 -17.948  &lt; 2e-16 ***
-time:post        -0.11158    0.06757  -1.651    0.100    
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-Residual standard error: 10.25 on 174 degrees of freedom
-Multiple R-squared:  0.7149,    Adjusted R-squared:  0.7067 
-F-statistic: 87.25 on 5 and 174 DF,  p-value: &lt; 2.2e-16</code></pre>
-</div>
-</div>
-<p><strong>Analysis</strong>:</p>
-<p>After accounting for temperature and calm wind days, which were both very significant (p &lt; 0.001), Krakow’s PM2.5 levels trend was the following:</p>
-<ul>
-<li><p>Before the ban: -0.05 µg/m³ per month * 12 months = about -0.6 µg/m³ per year</p></li>
-<li><p>At the ban: -4.6 µg/m³ (beta_1)</p></li>
-<li><p>After the ban: -0.05 µg/m³ + (beta_5 = -0.11) = -0.16 per month –&gt; about -1.92 µg/m³ per year</p></li>
-</ul>
-<p>Neither of the changes (before and after the ban) were statistically significant (p &gt; 0.05), so even though the data suggest Krakow’s PM2.5 improvement accelerated after the ban, the evidence isn’t strong enough to rule out chance.</p>
-</section>
-<section id="its-for-other-cities" class="level3">
-<h3 class="anchored" data-anchor-id="its-for-other-cities">ITS for other cities</h3>
-<p>I want to compare Krakow’s ITS to the other two cities. The question for this one can be: Did Krakow’s PM2.5 trend change more than Warsaw’s and Gdansk’s after September 2019?</p>
-</section>
-<section id="generalized-linear-model---poisson" class="level3">
-<h3 class="anchored" data-anchor-id="generalized-linear-model---poisson">Generalized linear model - Poisson</h3>
-<p>Want to count the number of unhealthy-air days in each month - the number of days above the WHO’s 24-hour guideline of 15 µg/m³ (https://www.c40knowledgehub.org/s/article/WHO-Air-Quality-Guidelines?language=en_US). The question for this one can be: Did Krakow have fewer unhealthy-air days after the 2019 ban, after accounting for the current trend and weather?</p>
-<p>Can use Poisson for counts, maybe negative binomial regression if variance doesn’t equal the mean.</p>
+<p><br></p>
+<p>After the ban took effect in September 2019, Kraków’s PM2.5 trend became steeper by about <strong>7.5% per year</strong> (95% CI: −10.6% to −4.2%). Over the same period, Warsaw’s trend became steeper by about 1.4% per year (95% CI: −4.3% to 1.6%), while Gdańsk’s trend became slightly less steep, by about 0.9% per year (95% CI: −3.4% to 5.3%).</p>
+<p>Kraków’s confidence interval does not contain 0, and its estimate has a significant p-value (&lt; 0.001), while Warsaw’s and Gdańsk’s confidence intervals do contain 0 and their p-values are not significant (&gt; 0.05). Therefore, we reject the null hypothesis for Kraków: there is a change in the monthly PM2.5 trend after the ban in September 2019. The same cannot be said for Warsaw and Gdańsk, so we fail to reject their null hypotheses.</p>
+<p>Kraków’s confidence interval barely overlaps with Warsaw’s and does not overlap with Gdańsk’s, as seen in Figure 4. This suggests that Kraków’s PM2.5 began falling faster after September 2019 than PM2.5 in cities without a ban.</p>
 </section>
 </section>
 <section id="discussion" class="level2">
 <h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
-<ul>
-<li>If the results support the ban having an effect</li>
-<li>National programs that could explain improvement in all cities</li>
-</ul>
+<p>These results suggest that air quality in Kraków improved faster after the solid-fuel ban took effect in 2019 than it would have without it. Kraków’s already downward PM2.5 trend steepened significantly after September 2019, while the trends in Warsaw and Gdańsk, where there was no ban, did not change significantly. Even though there were national events at the time, like COVID-19 and the National Air Programme, that may have affected air quality in all three cities, it is unlikely that they alone explain Kraków’s faster decline.</p>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
-<ul>
-<li>Few post-ban years (limited to about 5 years)</li>
-<li>2020 - COVID, people stayed home more often</li>
-<li>Measurements from a single station</li>
-<li>Krakow station change 2020-2022</li>
-<li>Limited number of cities to compare</li>
-<li>Possibly other policies happening at the same time?</li>
-</ul>
+<p>This analysis has several limitations that should be considered when interpreting the results.</p>
+<ol type="1">
+<li><p><strong>Spatial coverage</strong>. The PM2.5 measurements come from a single station in each city, so they may not reflect actual pollution levels across the entire city. Neighborhoods closer to busy roads or industrial buildings with more coal heating may have higher levels, or changed differently after the ban.</p></li>
+<li><p><strong>Short post-ban period</strong>. There are few post-ban years to compare to the pre-ban years, since the ban happened in late 2019. Only about six post-ban years exist at the time of this analysis, compared to many more pre-ban years. A longer post-ban period would give more precise estimates of how the trend changed.</p></li>
+<li><p><strong>Station switch in Kraków</strong>. There was no data from the ul. Bujaka station from 2020-2022, so I used data from the os. Piastów station for those years. These stations are in different parts of the city, and may be affected by different amounts of pollution from different local sources. Because the switch happened right after the ban, any difference between the stations could possibly appear as a change in Kraków’s trend.</p></li>
+<li><p><strong>COVID-19</strong>. Lockdowns in 2020 changed traffic, industry, and home heating, as people spent more time at home. Because all three cities experienced this, the comparison between the cities may account for this but the pandemic might have not affected each city equally.</p></li>
+<li><p><strong>Other changes at the same time</strong>. National efforts such as the Clean Air Programme and the long-term shift in a decrease in coal and wood heating also reduced PM2.5 during this period. The comparison cities help distinguish these national changes from the ban, but they can’t fully rule out changes that only happened in Kraków.</p></li>
+<li><p><strong>Limited number of comparison cities</strong>. Only two comparison cities were used, and each one was modeled separately. The comparison of each city’s monthly PM2.5 trend was based on their confidence intervals rather than a statistical test.</p></li>
+<li><p><strong>Weather data.</strong> The weather variables come from reanalysis models rather than local weather stations, so they may not capture local conditions such as Kraków’s position in the Vistula valley, where still air traps pollution.</p></li>
+</ol>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+</section>
+<section id="conclusion-1" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion-1">Conclusion</h2>
+<p>My Dziadek’s coal boiler was one of thousands like it in southern Poland, and together their smoke made Kraków one of the most polluted cities in Europe. This project asked whether Kraków’s 2019 ban on burning coal and wood for home heating changed that.</p>
+<p>The results suggest it did. After accounting for weather, season, and the decline that was already underway, Kraków’s PM2.5 began falling about 7.5% faster per year after the ban took effect. Over the same period, the trends in Warsaw and Gdańsk, which had no ban, did not change significantly. Since national factors such as COVID-19 and the Clean Air Programme affected all three cities, they are unlikely to explain Kraków’s faster decline on their own.</p>
+<p>These results don’t prove that the ban caused the improvement. The comparison cities can’t rule out changes that affected only Kraków, such as the switch in monitoring stations in 2020–2022, and six years of post-ban data is still a short period. More years of data and more comparison cities would make the picture clearer.</p>
+<p>Still, Kraków’s experience suggests that targeting household coal and wood burning can make a measurable difference to a city’s air. With the rest of Małopolska now required to replace its oldest boilers, and many Polish homes still heating the way my grandparents did, that’s an encouraging sign for the air my family, and millions of others, breathe every winter.</p>
 <ul>
-<li>Return to hook and answer research question</li>
-<li>Key takeaways</li>
+<li>Return to your hook. You opened with your Dziadek feeding coal into the boiler, so come back to that image. It gives the post a satisfying ending.</li>
+<li>Answer your research question directly. One or two sentences: did Kraków’s PM2.5 fall faster after the ban than in cities without one?</li>
+<li>State the main finding in plain words, with at most one key number (e.g.&nbsp;about 7.5% faster per year). Save the confidence intervals and p-values for the Results section.</li>
+<li>Give one caveat. Pick the most important limitation, such as that the comparison cities can’t rule out Kraków-only changes. Don’t repeat the whole Limitations list.</li>
+<li>Say why it matters: what this suggests for air quality policy, for other Polish cities, or for the families still heating with coal.</li>
+<li>Optional: next steps, in one sentence. For example: more post-ban years, more comparison cities, or data on what households actually burn.</li>
 </ul>
 </section>
 <section id="acknowledgments" class="level2">
 <h2 class="anchored" data-anchor-id="acknowledgments">Acknowledgments</h2>
-<ul>
-<li>Thank you to Max and Sloane</li>
-</ul>
-</section>
-<section id="references" class="level2">
-<h2 class="anchored" data-anchor-id="references">References</h2>
-<ul>
-<li>.bib file</li>
-</ul>
-</section>
-<section id="questions-for-feedback" class="level2">
-<h2 class="anchored" data-anchor-id="questions-for-feedback">QUESTIONS FOR FEEDBACK</h2>
-<p>What part of your analysis are you least sure about? What specific feedback would help you most as you revise for the final draft?</p>
-<ol type="1">
-<li>Do I have too many variables? Should/can I cut any down?</li>
-<li>Do I have to include variables that I’m not measuring in my DAG?</li>
-<li>Should I do more/different exploratory analysis? Like look at distribution of PM2.5 for each city/season?</li>
-<li>Is my statistical analysis complex enough? What should I change/add/remove?</li>
-<li>Is my analysis of the ITS correct? I got a little confused with all the coefficients in the output.</li>
-<li>I know my background is super long, I’m going to cut it down.</li>
-</ol>
+<p>This project was completed for <a href="https://eds-222-stats-f26.github.io/">EDS 222: Statistics for Environmental Data Science</a> in the Master of Environmental Data Science Program at UC Santa Barbara. Thank you to Max Czapanskiy and Sloane Stephenson for their guidance and feedback throughout this project.</p>
+
 </section>
 
-</main>
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-pmc" class="csl-entry" role="listitem">
+n.d. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3532903/">https://pmc.ncbi.nlm.nih.gov/articles/PMC3532903/</a>.
+</div>
+<div id="ref-malopolska_antismog" class="csl-entry" role="listitem">
+<em>Anti-Smog Resolution</em>. 2026. Małopolska w zdrowej atmosferze. <a href="https://powietrze.malopolska.pl/en/anti-smog-resolution/">https://powietrze.malopolska.pl/en/anti-smog-resolution/</a>.
+</div>
+<div id="ref-europeancommission2023krakow" class="csl-entry" role="listitem">
+European Commission. 2023. <em><span>Kraków</span> – Air Protection</em>. <a href="https://environment.ec.europa.eu/topics/urban-environment/european-green-capital-award/citizen-diaries/krakow-air-protection_en" class="uri">Https://environment.ec.europa.eu/topics/urban-environment/european-green-capital-award/citizen-diaries/krakow-air-protection_en</a>.
+</div>
+<div id="ref-gios" class="csl-entry" role="listitem">
+Główny Inspektorat Ochrony Środowiska. n.d. <em>Bank Danych Pomiarowych [Measurement Data Bank]</em>. [Data set]. <a href="https://powietrze.gios.gov.pl/pjp/archives">https://powietrze.gios.gov.pl/pjp/archives</a>.
+</div>
+<div id="ref-hersbach_ERA5" class="csl-entry" role="listitem">
+Hersbach, Bell, H. 2023. <em>ERA5 Hourly Data on Single Levels from 1940 to Present</em>. ECMWF. <a href="https://doi.org/10.24381/cds.adbb2d47">https://doi.org/10.24381/cds.adbb2d47</a>.
+</div>
+<div id="ref-iqair2025krakow" class="csl-entry" role="listitem">
+IQAir. 2025. <em>World’s Most Polluted Cities: Krakow, Poland</em>. <a href="https://www.iqair.com/me/world-most-polluted-cities?cities=BFZfmahGt9f5zhB5Q" class="uri">Https://www.iqair.com/me/world-most-polluted-cities?cities=BFZfmahGt9f5zhB5Q</a>.
+</div>
+<div id="ref-iqair2026mostpolluted" class="csl-entry" role="listitem">
+IQAir. 2026. <em>World’s Most Polluted Countries</em>. <a href="https://www.iqair.com/me/world-most-polluted-countries" class="uri">Https://www.iqair.com/me/world-most-polluted-countries</a>.
+</div>
+<div id="ref-Munoz_ERA5_LAND" class="csl-entry" role="listitem">
+Muñoz Sabater, J. 2019. <em>ERA5-Land Hourly Data from 2001 to Present</em>. ECMWF. <a href="https://doi.org/10.24381/CDS.E2161BAC">https://doi.org/10.24381/CDS.E2161BAC</a>.
+</div>
+<div id="ref-noaa_wind" class="csl-entry" role="listitem">
+National Weather Service. 2024. <em>Wind</em>. <span>National Oceanic and Atmospheric Administration (NOAA)</span>. <a href="https://www.weather.gov/pqr/wind">https://www.weather.gov/pqr/wind</a>.
+</div>
+<div id="ref-partington2026poland" class="csl-entry" role="listitem">
+Partington, Richard. 2026. <span>“Poland’s ’Solidarity’ Push for EU Energy Resilience in Face of Russian Aggression.”</span> <em>The Guardian</em>, October 7. <a href="https://www.theguardian.com/world/2026/oct/07/poland-solidarity-eu-energy-resilience-russian-aggression-economy">https://www.theguardian.com/world/2026/oct/07/poland-solidarity-eu-energy-resilience-russian-aggression-economy</a>.
+</div>
+<div id="ref-who2021airquality" class="csl-entry" role="listitem">
+World Health Organization. 2021. <em>What Are the WHO Air Quality Guidelines?</em> <a href="https://www.who.int/news-room/feature-stories/detail/what-are-the-who-air-quality-guidelines" class="uri">Https://www.who.int/news-room/feature-stories/detail/what-are-the-who-air-quality-guidelines</a>.
+</div>
+<div id="ref-zareba2024air" class="csl-entry" role="listitem">
+Zareba, M., E. Weglinska, and T. Danek. 2024. <span>“Air Pollution Seasons in Urban Moderate Climate Areas Through Big Data Analytics.”</span> <em>Scientific Reports</em> 14: 3058. <a href="https://doi.org/10.1038/s41598-024-52733-w">https://doi.org/10.1038/s41598-024-52733-w</a>.
+</div>
+<div id="ref-openmeteo" class="csl-entry" role="listitem">
+Zippenfenig, Patrick. 2023. <em>Open-Meteo.com Weather API</em>. Released. <a href="https://doi.org/10.5281/zenodo.7970649">https://doi.org/10.5281/zenodo.7970649</a>.
+</div>
+</div></section></div></main>
 <!-- /main column -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
