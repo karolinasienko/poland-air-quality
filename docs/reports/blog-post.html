@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Karolina Sienko">
-<meta name="dcterms.date" content="2026-11-29">
+<meta name="dcterms.date" content="2026-12-11">
 <meta name="description" content="Exploring air pollution across Polish cities and how wind speed and temperature relate to PM2.5 concentrations">
 
 <title>Analyzing PM2.5 Concentrations in Poland</title>
@@ -168,7 +168,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 29, 2026</p>
+      <p class="date">December 11, 2026</p>
     </div>
   </div>
   
@@ -180,6 +180,23 @@ window.Quarto = {
 </header>
 
 
+<div class="cell">
+<style type="text/css">
+figcaption {
+  text-align: center;
+}
+/*| echo: false */
+.csl-entry {
+  margin-bottom: 1em;
+}
+</style>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/krakow_smog.webp" class="img-fluid figure-img" style="width:100.0%" alt="Smog over Kraków during sunrise in May 2021"></p>
+<figcaption>Smog over Kraków during sunrise in May 2021. Source: <a href="https://scienceinpoland.pl/aktualnosci/news%2C93069%2Ckrakowski-smog-pod-lupa-naukowcow.html">Nauka w Polsce</a></figcaption>
+</figure>
+</div>
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>When I visited my family in Poland as a kid, a hot shower took planning. I’d tell my Dziadek (grandfather) ahead of time, and he’d go down to the basement, load the boiler with coal or wood, and light it. Half an hour later, there was hot water.</p>
@@ -187,13 +204,13 @@ window.Quarto = {
 </section>
 <section id="background" class="level2">
 <h2 class="anchored" data-anchor-id="background">Background</h2>
-<p>Poland relies heavily on coal, which generated over 50% of its electricity in 2025, compared with around 15% in the US <span class="citation" data-cites="partington2026poland">(<a href="#ref-partington2026poland" role="doc-biblioref">Partington 2026</a>)</span>. Coal and wood are also widely burned to heat homes, and this contributes to some of the worst air quality in Europe. In 2025, Poland’s average annual PM2.5 concentration was 15.4 µg/m³ <span class="citation" data-cites="iqair2026mostpolluted">(<a href="#ref-iqair2026mostpolluted" role="doc-biblioref">IQAir 2026</a>)</span>, more than <strong>three times</strong> the World Health Organization’s guideline of 5 µg/m³ <span class="citation" data-cites="who2021airquality">(<a href="#ref-who2021airquality" role="doc-biblioref">World Health Organization 2021</a>)</span>. Kraków, Poland’s second-largest city and historically one of the most polluted in Europe <span class="citation" data-cites="europeancommission2023krakow">(<a href="#ref-europeancommission2023krakow" role="doc-biblioref">European Commission 2023</a>)</span>, averaged 17.4 µg/m³ <span class="citation" data-cites="iqair2025krakow">(<a href="#ref-iqair2025krakow" role="doc-biblioref">IQAir 2025</a>)</span>, almost <strong>3.5 times</strong> the guideline.</p>
-<p>To combat this, Poland’s regional and city governments have made steps to restrict household burning. Since 2017, the Małopolska region (which includes Kraków) has banned burning coal sludge and wet wood, and has required new boilers, stoves, and fireplaces to meet EU emission standards. Since May 2024, households across the region have had to replace older coal and wood boilers that meet no emission standards. Kraków went further by implementing a ban on September 1, 2019 that prohibited burning solid fuels, such as coal and wood, in boilers, stoves, and fireplaces altogether <span class="citation" data-cites="malopolska_antismog">(<a href="#ref-malopolska_antismog" role="doc-biblioref"><em>Anti-Smog Resolution</em> 2026</a>)</span>.</p>
+<p>Poland relies heavily on coal, which generated over 50% of its electricity in 2025, compared with around 15% in the US <span class="citation" data-cites="partington2026poland">(<a href="#ref-partington2026poland" role="doc-biblioref">Partington 2026</a>)</span>. Polish people also widely burn coal and wood to heat their homes, which contributes to some of the worst air quality in Europe. In 2025, Poland’s average annual PM2.5 concentration was 15.4 µg/m³, more than <strong>3 times</strong> the World Health Organization’s guideline of 5 µg/m³. Kraków, Poland’s second-largest city and historically one of the most polluted in Europe <span class="citation" data-cites="europeancommission2023krakow">(<a href="#ref-europeancommission2023krakow" role="doc-biblioref">European Commission 2023</a>)</span>, averaged 17.4 µg/m³, almost <strong>3.5 times</strong> the guideline <span class="citation" data-cites="iqair2026mostpolluted">(<a href="#ref-iqair2026mostpolluted" role="doc-biblioref">IQAir 2026</a>)</span>.</p>
+<p>To combat this, Poland’s national, regional, and city governments have made steps to restrict household burning. In May 2020, Poland launched their Clean Air Programme, a nationwide subsidy scheme that pays for home renovations and heating upgrades in houses to cut smog and energy use <span class="citation" data-cites="cleanairprogramme">(<a href="#ref-cleanairprogramme" role="doc-biblioref">Ministry of Climate and Environment 2020</a>)</span>. Since 2017, the Małopolska region (which includes Kraków) has banned burning coal sludge and wet wood, and has required new boilers, stoves, and fireplaces to meet EU emission standards. Since May 2024, households across the region have had to replace older coal and wood boilers that meet no emission standards. The city of Kraków went further by implementing a ban on September 1, 2019 that prohibited burning solid fuels, such as coal and wood, in boilers, stoves, and fireplaces altogether <span class="citation" data-cites="malopolska_antismog">(<a href="#ref-malopolska_antismog" role="doc-biblioref"><em>Anti-Smog Resolution</em> 2026</a>)</span>.</p>
 <section id="research-questions" class="level3">
 <h3 class="anchored" data-anchor-id="research-questions">Research Questions</h3>
 <p>This analysis aims to answer the questions:</p>
 <ol type="1">
-<li><strong>Did Kraków’s PM2.5 begin falling faster after its 2019 solid-fuel ban, after accounting for weather and season?</strong></li>
+<li><strong>Did Kraków’s PM2.5 leveels begin falling faster after its 2019 solid-fuel ban, after accounting for weather and season?</strong></li>
 <li><strong>Was this change larger than in comparable Polish cities without a ban (Warsaw and Gdańsk)?</strong></li>
 </ol>
 </section>
@@ -203,12 +220,18 @@ window.Quarto = {
 <section id="study-design" class="level3">
 <h3 class="anchored" data-anchor-id="study-design">Study Design</h3>
 <p>This analysis compares monthly PM2.5 concentrations in three Polish cities from January 2011 through December 2025.</p>
-<p>Kraków is the “treated” city because of its September 2019 ban on burning coal and wood for home heating. Warsaw and Gdańsk are the comparison cities. Both are large cities with continuous PM2.5 records, and neither had a solid-fuel ban in effect when Kraków’s began. Comparing Kraków with these two cities helps separate the effect of the ban from changes that affected the whole country, such as the national Clean Air Programme and the COVID-19 pandemic. The comparison cities also differ geographically from Kraków: Warsaw is located in the central lowlands of Poland and Gdańsk is on the Baltic coast, while Kraków is located in the Vistula River valley, where the surrounding topography hinders air circulation <span class="citation" data-cites="zareba2024air">(<a href="#ref-zareba2024air" role="doc-biblioref">Zareba et al. 2024</a>)</span>.</p>
-<p>The study starts in January 2011, because the Kraków station was missing data for January–April 2010, and starting with a full year keepsbu every winter equally represented. It ends in December 2025, the most recent complete year. This gives 104 months before the ban and 76 months after it.</p>
+<p>Kraków is the “treated” city because of its September 2019 solid-fuel ban, while Warsaw and Gdańsk are the comparison cities. Both are large cities with continuous PM2.5 records, and neither had a solid-fuel ban in effect when Kraków’s began. Comparing Kraków with these two cities helps separate the effect of the ban from changes that affected the whole country, such as the national Clean Air Programme and the COVID-19 pandemic. The comparison cities also differ geographically from Kraków: Warsaw is located in the central lowlands of Poland and Gdańsk is on the Baltic coast, while Kraków is located in the south in the Vistula River valley, where the surrounding topography hinders air circulation <span class="citation" data-cites="zareba2024air">(<a href="#ref-zareba2024air" role="doc-biblioref">Zareba et al. 2024</a>)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/poland_map.png" class="img-fluid figure-img" style="width:40.0%"></p>
+<figcaption>Map of Poland showing the locations of the three studied cities.</figcaption>
+</figure>
+</div>
+<p>The study starts in January 2011, because the Kraków station was missing data for January–April 2010, and starting with a full year keeps every winter equally represented. It ends in December 2025, the most recent complete year. This gives 104 months before the ban and 76 months after it.</p>
 </section>
 <section id="data-sources" class="level3">
 <h3 class="anchored" data-anchor-id="data-sources">Data Sources</h3>
-<p>The data are not included in this repository. Download them from the sources below and save them in a <code>data/</code> folder in the project’s root directory, so that the code can find them.</p>
+<p>The data are not included in this repository. To reproduce this analysis, you can download them from the sources below and save them in a <code>data/</code> folder in the project’s root directory.</p>
 <section id="pm2.5" class="level4">
 <h4 class="anchored" data-anchor-id="pm2.5">PM2.5</h4>
 <p>Daily PM2.5 data came from the GIOŚ measurement data bank archive <span class="citation" data-cites="gios">(<a href="#ref-gios" role="doc-biblioref">Główny Inspektorat Ochrony Środowiska n.d.</a>)</span>. For each year from 2011 to 2025, I downloaded the file “Wyniki pomiarów z [year] roku” (“Measurement results from [year]”) and used the daily PM2.5 file (<code>PM2.5_24g.xlsx</code>).</p>
@@ -229,7 +252,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="variables">Variables</h3>
 <p><strong>Response</strong>:</p>
 <ul>
-<li>PM2.5 concentration, continuous</li>
+<li>PM2.5 concentration (µg/m³), continuous</li>
 </ul>
 <p><strong>Explanatory</strong>:</p>
 <ul>
@@ -326,10 +349,10 @@ window.Quarto = {
 <li><strong>PM2.5.</strong> I combined the yearly GIOŚ files for each city, matching each station’s old and new codes, and averaged daily PM2.5 to monthly means.</li>
 <li><strong>Wind.</strong> I averaged hourly wind speed to daily means and classified a day as calm if its mean was below 2 m/s. Each month’s calm-wind variable is the proportion of calm days.</li>
 <li><strong>Temperature.</strong> I averaged daily mean temperatures to monthly means.</li>
-<li><strong>Combining</strong> I joined the PM2.5 and weather data into one dataset, with one row per city per month.</li>
+<li><strong>Combining.</strong> I joined the PM2.5 and weather data into one dataset, with one row per city per month.</li>
 <li><strong>Analysis Variables.</strong> I added season and two time variables: months since the ban (<code>time</code>, with September 2019 = 0) and a post-ban categorical (<code>post</code>, 1 from September 2019 onward).</li>
 </ol>
-<p><strong>Load packages</strong></p>
+<p>Start by loading the necessary packages.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -347,9 +370,7 @@ window.Quarto = {
 </div>
 <section id="pm2.5-1" class="level4">
 <h4 class="anchored" data-anchor-id="pm2.5-1">PM2.5</h4>
-<section id="load-data" class="level5">
-<h5 class="anchored" data-anchor-id="load-data">Load data</h5>
-<p>I wrote two functions to read the PM2.5 data. <code>read_pm_year()</code> reads one year’s GIOŚ file and returns the daily PM2.5 for a given station. <code>read_city_daily()</code> runs it on every yearly file and stacks the results into one daily table per city.</p>
+<p>I loaded in the PM2.5 data and wrote two functions to read it. <code>read_pm_year()</code> reads one year’s GIOŚ file and returns the daily PM2.5 for a given station. <code>read_city_daily()</code> runs it on every yearly file and stacks the results into one daily table per city.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -380,10 +401,7 @@ window.Quarto = {
 <span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>daily_gdansk_pm <span class="ot">&lt;-</span> <span class="fu">read_city_daily</span>(gdansk_stations, filenames)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-</section>
-<section id="average-pm2.5-to-monthly" class="level5">
-<h5 class="anchored" data-anchor-id="average-pm2.5-to-monthly">Average PM2.5 to monthly</h5>
-<p>The function <code>daily_to_monthly()</code> converts a city’s daily PM2.5 to monthly means.</p>
+<p>Then, I converted each city’s daily PM2.5 to monthly means with <code>daily_to_monthly()</code>.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -402,12 +420,9 @@ window.Quarto = {
 </details>
 </div>
 </section>
-</section>
 <section id="weather-1" class="level4">
 <h4 class="anchored" data-anchor-id="weather-1">Weather</h4>
-<section id="load-data-1" class="level5">
-<h5 class="anchored" data-anchor-id="load-data-1">Load data</h5>
-<p>Each Open-Meteo file contains location metadata and two stacked tables: hourly wind speed and daily temperature. <code>read_wind_speed()</code> and <code>read_temp()</code> read the relevant table from a city’s file.</p>
+<p>Each Open-Meteo file contains location metadata and two stacked tables: hourly wind speed and daily temperature. I loaded the data and read the relevant table from each city’s file using <code>read_wind_speed()</code> and <code>read_temp()</code>.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -427,10 +442,9 @@ window.Quarto = {
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>gdansk_daily_temp <span class="ot">&lt;-</span> <span class="fu">read_temp</span>(gdansk_wind_temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-</section>
 <section id="wind-speed" class="level5">
 <h5 class="anchored" data-anchor-id="wind-speed">Wind Speed</h5>
-<p>The <code>hourly_to_daily_wind()</code> function converts a city’s hourly wind speed to daily means.</p>
+<p>First, for wind speed, I converted each city’s hourly values to daily means with <code>hourly_to_daily_wind()</code>.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -440,7 +454,7 @@ window.Quarto = {
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>gdansk_daily_wind <span class="ot">&lt;-</span> <span class="fu">hourly_to_daily_wind</span>(gdansk_hourly_wind)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>I classified a day as “calm” if its mean wind speed was below 2 m/s. On the Beaufort scale, this is the lower limit of a “light breeze”, described as “Wind felt on face; leaves rustle and small twigs move; ordinary wind vanes move” <span class="citation" data-cites="noaa_wind">(<a href="#ref-noaa_wind" role="doc-biblioref">National Weather Service 2024</a>)</span>. A day averaging below this has mostly light or near-calm wind, the still air that let smog build up.</p>
+<p>I then classified a day as “calm” if its mean wind speed was below 2 m/s. On the Beaufort scale, this is the lower limit of a “light breeze”, described as “Wind felt on face; leaves rustle and small twigs move; ordinary wind vanes move” <span class="citation" data-cites="noaa_wind">(<a href="#ref-noaa_wind" role="doc-biblioref">National Weather Service 2024</a>)</span>. A day averaging below this has mostly light or near-calm wind, letting smog build up in still air.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -448,8 +462,8 @@ window.Quarto = {
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>prop_calm_days <span class="ot">&lt;-</span> <span class="fu">sum</span>(krakow_daily_wind<span class="sc">$</span>daily_wind_m_s <span class="sc">&lt;</span> <span class="dv">2</span>) <span class="sc">/</span> <span class="fu">nrow</span>(krakow_daily_wind)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The threshold of 2 m/s classifies about 28.8% of Kraków’s days as calm. A higher threshold of 3.2 m/s, used in some air-stagnation indices <span class="citation" data-cites="pmc">(<a href="#ref-pmc" role="doc-biblioref">n.d.</a>)</span>, classified about 66.3% of days as calm and left little variation between months, so it was used only as a sensitivity check.</p>
-<p><code>monthly_calm_pct()</code> flags each day as calm (mean wind speed below 2 m/s) and calculates the proportion of calm days in each month.</p>
+<p>The threshold of 2 m/s classifies about 28.8% of Kraków’s days as calm. A higher threshold of 3.2 m/s, used in some air-stagnation indices <span class="citation" data-cites="horton2012stagnation">(<a href="#ref-horton2012stagnation" role="doc-biblioref">Horton et al. 2012</a>)</span>, classified about 66.3% of days as calm and left little variation between months, so it was used only as a sensitivity check.</p>
+<p><code>monthly_calm_pct()</code> flags each day as “calm” and calculates the proportion of calm days in each month.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -462,7 +476,7 @@ window.Quarto = {
 </section>
 <section id="temperature" class="level5">
 <h5 class="anchored" data-anchor-id="temperature">Temperature</h5>
-<p><code>daily_to_monthly_temp()</code> converts each city’s daily mean temperatures to monthly means.</p>
+<p>Then, for temperature, I converted each city’s daily mean values to monthly means with <code>daily_to_monthly_temp()</code>.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -476,7 +490,7 @@ window.Quarto = {
 </section>
 <section id="combining-weather-data" class="level4">
 <h4 class="anchored" data-anchor-id="combining-weather-data">Combining Weather Data</h4>
-<p>I combined the three cities’ weather data and joined it to the PM2.5 data by city, year, and month, giving one row per city per month.</p>
+<p>Finally, I combined the three cities’ weather data and joined it to the PM2.5 data by city, year, and month, giving one row per city per month.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -506,7 +520,7 @@ window.Quarto = {
 <section id="analysis-variables" class="level4">
 <h4 class="anchored" data-anchor-id="analysis-variables">Analysis Variables</h4>
 <p>To prepare the data for modeling, I added several variables to the monthly dataset: a date for each month (for plotting), the number of months since the ban (<code>time</code>, with September 2019 = 0), a categorical variable for whether the month falls after the ban (<code>post</code>), and season. Spring is the reference season in the models, and the cities are ordered Kraków, Warsaw, Gdańsk in all plots and tables.</p>
-<p>Each row of the final dataset represents one city in one month (3 cities × 180 months = 540 rows), with that city-month’s PM2.5, weather, and time variables.</p>
+<p>Each row of the final dataset represents one city in one month (3 cities × 180 months = 540 rows), with that city-month’s PM2.5, weather, and time variables. The cleaned .CSV for this data can be found in <code>output/clean_monthly_data.csv</code>.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -535,8 +549,8 @@ window.Quarto = {
 <section id="exploratory-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="exploratory-analysis">Exploratory Analysis</h2>
 <section id="pm2.5-over-time" class="level3">
-<h3 class="anchored" data-anchor-id="pm2.5-over-time">PM2.5 over time</h3>
-<p>As a first look, the graph below shows the trend of PM2.5 from 2011 to 2025 in Kraków, Warsaw, and Gdańsk. The dashed line marks September 2019, when Kraków’s ban on solid-fuel burning took effect.</p>
+<h3 class="anchored" data-anchor-id="pm2.5-over-time">PM2.5 Over Time</h3>
+<p>As a first look, Figure 1 below shows the trend of PM2.5 from 2011 to 2025 in Kraków, Warsaw, and Gdańsk. The dashed line marks September 2019, when Kraków’s ban on solid-fuel burning took effect.</p>
 <p>PM2.5 declined over this time period in all three cities. This analysis aims to determine whether Kraków’s PM2.5 fell more after the ban than would be expected from its existing downward trend, the weather, and the changes seen in Warsaw and Gdańsk over the same period.</p>
 <div class="cell">
 <details class="code-fold">
@@ -558,7 +572,7 @@ window.Quarto = {
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="blog-post_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -566,8 +580,8 @@ window.Quarto = {
 </section>
 <section id="distribution-of-pm2.5" class="level3">
 <h3 class="anchored" data-anchor-id="distribution-of-pm2.5">Distribution of PM2.5</h3>
-<p>As seen in the histograms below, monthly PM2.5 is very right-skewed in all three cities. Most months fall in a narrow range of low PM2.5 values, with a long tail of months with high PM2.5. Gdańsk has the lowest and most concentrated values, Warsaw’s are slightly higher and a little more spread out, and Kraków has the most spread out distribution. There are no negative PM2.5 values.</p>
-<p>These features (positive PM2.5 values, right skew, and spread that increases with the mean) are reason for the Gamma regression used later on.</p>
+<p>As seen in the histograms in Figure 2 below, monthly PM2.5 is very right-skewed in all three cities. Most months fall in a narrow range of low PM2.5 values, with a long tail of months with high PM2.5 values. Gdańsk has the lowest and most concentrated values, Warsaw’s are slightly higher and a little more spread out, and Kraków has the most spread out distribution. There are no negative PM2.5 values.</p>
+<p>These features (positive PM2.5 values, right skew, and spread that increases with the mean) are reason for the Gamma regression used in the next section.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -585,7 +599,7 @@ window.Quarto = {
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="blog-post_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -595,7 +609,7 @@ window.Quarto = {
 <section id="statistical-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="statistical-analysis">Statistical Analysis</h2>
 <section id="interrupted-time-series-with-a-gamma-glm" class="level3">
-<h3 class="anchored" data-anchor-id="interrupted-time-series-with-a-gamma-glm">Interrupted time series with a Gamma GLM</h3>
+<h3 class="anchored" data-anchor-id="interrupted-time-series-with-a-gamma-glm">Interrupted Time Series with a Gamma GLM</h3>
 <p>An interrupted time series (ITS) tests whether a trend changes after a specific event. Here, I use it to test whether Kraków’s PM2.5 began falling faster after the September 2019 ban than it had been before. I fit the same model to Warsaw and Gdańsk, both of which had no ban, to see whether any change was specific to Kraków or happened across Poland.</p>
 <p>Each model estimates the PM2.5 trend before September 2019 and how much that trend changed afterwards, accounting for each month’s proportion of calm-wind days, average temperature, and season. To plot a single trend line for Kraków, Warsaw, and Gdańsk, each city’s calm-wind proportion and temperature were held at the dataset mean, in fall months.</p>
 <p>The <code>post</code> coefficient was excluded from the formula to make the fitted trend continuous at September 2019, so that there is no sudden jump in PM2.5 concentrations. This reflects realistically as well, since we would expect PM2.5 levels to gradually decrease after a solid-fuel ban as homes begin replacing their wood and coal boilers over time, instead of PM2.5 immediately dropping overnight.</p>
@@ -658,7 +672,7 @@ window.Quarto = {
 </tbody>
 </table>
 <p><br></p>
-<p>Because the model uses a log link, each coefficient converts to a percent change per year in PM2.5 as <span class="math inline">\((e^{\beta} - 1) \times 100\)</span> per month and <span class="math inline">\((e^{12\beta} - 1) \times 100\)</span> per year.</p>
+<p>Because the model uses a log link, each coefficient converts to a percent change in PM2.5 as <span class="math inline">\((e^{\beta} - 1) \times 100\)</span> per month and <span class="math inline">\((e^{12\beta} - 1) \times 100\)</span> per year.</p>
 <table class="caption-top table">
 <caption>Coefficients in the ITS model</caption>
 <colgroup>
@@ -682,7 +696,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(\beta_2\)</span></td>
-<td>Change in the monthly percentage trend after the ban (post-ban trend: <span class="math inline">\(\beta_1 + \beta_2\)</span>)</td>
+<td>Change in the monthly percentage trend <em>after</em> the ban (post-ban trend: <span class="math inline">\(\beta_1 + \beta_2\)</span>)</td>
 </tr>
 <tr class="even">
 <td><span class="math inline">\(\beta_3\)</span></td>
@@ -775,7 +789,7 @@ window.Quarto = {
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="blog-post_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -846,6 +860,8 @@ window.Quarto = {
 </div>
 </div>
 <p><br></p>
+<p>After the ban took effect in September 2019, Kraków’s PM2.5 trend became steeper by about <strong>7.5% per year</strong> (95% CI: −10.6% to −4.2%). Over the same period, Warsaw’s trend became steeper by about 1.4% per year (95% CI: −4.3% to 1.6%), while Gdańsk’s trend became slightly less steep, by about 0.9% per year (95% CI: −3.4% to 5.3%). These are visualized in Figure 3.</p>
+<p>Kraków’s confidence interval does not contain 0, and its estimate has a significant p-value (&lt; 0.001), while Warsaw’s and Gdańsk’s confidence intervals do contain 0 and their p-values are not significant (&gt; 0.05). Therefore, we reject the null hypothesis for Kraków: there is a change in the monthly PM2.5 trend after the ban in September 2019. The same cannot be said for Warsaw and Gdańsk, so we fail to reject their null hypotheses.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -875,27 +891,28 @@ window.Quarto = {
 <span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
 <span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Change in monthly PM2.5 trend after September 2019 (log scale)"</span>,</span>
 <span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="cn">NULL</span>,</span>
-<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Figure 4: Change in PM2.5 trend after September 2019, by city"</span></span>
-<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Figure 4: Change in PM2.5 trend after September 2019, by city"</span>,</span>
+<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Points show estimates and lines show 95% confidence intervals"</span></span>
+<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="blog-post_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="blog-post_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
 <p><br></p>
-<p>After the ban took effect in September 2019, Kraków’s PM2.5 trend became steeper by about <strong>7.5% per year</strong> (95% CI: −10.6% to −4.2%). Over the same period, Warsaw’s trend became steeper by about 1.4% per year (95% CI: −4.3% to 1.6%), while Gdańsk’s trend became slightly less steep, by about 0.9% per year (95% CI: −3.4% to 5.3%).</p>
-<p>Kraków’s confidence interval does not contain 0, and its estimate has a significant p-value (&lt; 0.001), while Warsaw’s and Gdańsk’s confidence intervals do contain 0 and their p-values are not significant (&gt; 0.05). Therefore, we reject the null hypothesis for Kraków: there is a change in the monthly PM2.5 trend after the ban in September 2019. The same cannot be said for Warsaw and Gdańsk, so we fail to reject their null hypotheses.</p>
-<p>Kraków’s confidence interval barely overlaps with Warsaw’s and does not overlap with Gdańsk’s, as seen in Figure 4. This suggests that Kraków’s PM2.5 began falling faster after September 2019 than PM2.5 in cities without a ban.</p>
+<p>Figure 4 above shows that Kraków’s confidence interval barely overlaps with Warsaw’s and does not overlap with Gdańsk’s. This suggests that Kraków’s PM2.5 began falling faster after September 2019 than PM2.5 in cities without a ban.</p>
 </section>
 </section>
 <section id="discussion" class="level2">
 <h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
-<p>These results suggest that air quality in Kraków improved faster after the solid-fuel ban took effect in 2019 than it would have without it. Kraków’s already downward PM2.5 trend steepened significantly after September 2019, while the trends in Warsaw and Gdańsk, where there was no ban, did not change significantly. Even though there were national events at the time, like COVID-19 and the National Air Programme, that may have affected air quality in all three cities, it is unlikely that they alone explain Kraków’s faster decline.</p>
+<p>These results suggest that Kraków’s air quality improved faster after the 2019 solid-fuel ban than it would have without it. Kraków’s PM2.5 levels were already declining before the ban, but the downward trend steepened significantly after September 2019, while the trends in Warsaw and Gdańsk, which had no ban, did not change significantly.</p>
+<p>This pattern fits what the ban was meant to do. Home heating with coal and wood is a major source of PM2.5 in Polish cities, so removing it should lower PM2.5 in Kraków specifically. The comparison cities support this – national changes during this period, such as COVID-19 lockdowns, the Clean Air Programme, and the long-term shift away from coal heating, would have affected Warsaw and Gdańsk as well as Kraków. Because their trends did not change significantly, these national factors are unlikely to explain Kraków’s faster decline on their own.</p>
+<p>However, the comparison cities can’t rule out changes that only affected Kraków. The most important change is the switch to a different monitoring station in 2020–2022, right after the ban. Also, earlier regional policies, such as Małopolska’s 2017 anti-smog resolution, may also have contributed since some households could have replaced their boilers before the ban took effect. The change in Kraków’s trend may therefore reflect more than the ban alone.</p>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
@@ -904,29 +921,25 @@ window.Quarto = {
 <li><p><strong>Spatial coverage</strong>. The PM2.5 measurements come from a single station in each city, so they may not reflect actual pollution levels across the entire city. Neighborhoods closer to busy roads or industrial buildings with more coal heating may have higher levels, or changed differently after the ban.</p></li>
 <li><p><strong>Short post-ban period</strong>. There are few post-ban years to compare to the pre-ban years, since the ban happened in late 2019. Only about six post-ban years exist at the time of this analysis, compared to many more pre-ban years. A longer post-ban period would give more precise estimates of how the trend changed.</p></li>
 <li><p><strong>Station switch in Kraków</strong>. There was no data from the ul. Bujaka station from 2020-2022, so I used data from the os. Piastów station for those years. These stations are in different parts of the city, and may be affected by different amounts of pollution from different local sources. Because the switch happened right after the ban, any difference between the stations could possibly appear as a change in Kraków’s trend.</p></li>
-<li><p><strong>COVID-19</strong>. Lockdowns in 2020 changed traffic, industry, and home heating, as people spent more time at home. Because all three cities experienced this, the comparison between the cities may account for this but the pandemic might have not affected each city equally.</p></li>
-<li><p><strong>Other changes at the same time</strong>. National efforts such as the Clean Air Programme and the long-term shift in a decrease in coal and wood heating also reduced PM2.5 during this period. The comparison cities help distinguish these national changes from the ban, but they can’t fully rule out changes that only happened in Kraków.</p></li>
+<li><p><strong>Other changes at the same time</strong>. National efforts such as the Clean Air Programme and the long-term decrease in coal and wood heating reduced PM2.5 during this period as well. COVID-19 lockdowns in 2020 also changed traffic, industry, and home heating, as people spent more time at home. The comparison cities help distinguish these national changes from the ban, but they can’t fully rule out changes that only happened in Kraków.</p></li>
 <li><p><strong>Limited number of comparison cities</strong>. Only two comparison cities were used, and each one was modeled separately. The comparison of each city’s monthly PM2.5 trend was based on their confidence intervals rather than a statistical test.</p></li>
 <li><p><strong>Weather data.</strong> The weather variables come from reanalysis models rather than local weather stations, so they may not capture local conditions such as Kraków’s position in the Vistula valley, where still air traps pollution.</p></li>
 </ol>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>My Dziadek’s coal boiler was one of thousands like it in southern Poland, and together their smoke made Kraków one of the most polluted cities in Europe. This project asked whether Kraków’s 2019 ban on burning coal and wood for home heating changed that.</p>
-<p>The results suggest it did. After accounting for weather, season, and the already downward trend, Kraków’s PM2.5 began falling about 7.5% faster per year after the ban took effect. Over the same period, the trends in Warsaw and Gdańsk, which had no ban, did not change significantly. Since national events such as COVID-19 and the Clean Air Programme affected all three cities, they are unlikely to explain Kraków’s faster decline on their own.</p>
-<p>These results don’t <em>prove</em> that the ban caused the improvement. The comparison cities can’t rule out changes that affected only Kraków, such as the switch in monitoring stations in 2020–2022, and the limited six years of post-ban data. More years of data and more comparison cities could help provide more evidence.</p>
-<p>Still, these results for Kraków suggest that targeting household coal and wood burning can make a noticeable difference to a city’s air pollution levels. With the rest of Małopolska now required to replace its oldest boilers, and many Polish homes still heating the way my grandparents did, this is an encouraging sign for the air my family, and millions of others, breathe every winter.</p>
+<p>My Dziadek’s coal boiler was one of thousands like it in southern Poland, and combined their smoke made Kraków one of the most polluted cities in Europe. This project asked whether Kraków’s 2019 ban on burning coal and wood for home heating changed that.</p>
+<p>The results suggest it did. After accounting for weather, season, and the already downward trend, Kraków’s PM2.5 began falling about 7.5% faster per year after the ban took effect. Over the same period, the trends in Warsaw and Gdańsk, which had no ban, did not change significantly. This doesn’t prove the ban caused the improvement, but it is the pattern we would expect if it worked.</p>
+<p>These results for Kraków suggest that targeting household coal and wood burning can make a noticeable difference to a city’s air pollution levels. With the rest of Małopolska now required to replace its oldest boilers, and many Polish homes still heating the way my grandparents did, this is an reassuring sign for the air my family, and the rest of the Polish population, breathe every year.</p>
 </section>
 <section id="acknowledgments" class="level2">
 <h2 class="anchored" data-anchor-id="acknowledgments">Acknowledgments</h2>
-<p>This project was completed for <a href="https://eds-222-stats-f26.github.io/">EDS 222: Statistics for Environmental Data Science</a> in the Master of Environmental Data Science Program at UC Santa Barbara. Thank you to Max Czapanskiy and Sloane Stephenson for their guidance and feedback throughout this project.</p>
+<p>This project was completed for <a href="https://eds-222-stats-f26.github.io/">EDS 222: Statistics for Environmental Data Science</a> in the Master of Environmental Data Science Program at UC Santa Barbara.</p>
+<p>Thank you to Max Czapanskiy and Sloane Stephenson for their guidance and feedback throughout this project.</p>
 
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-pmc" class="csl-entry" role="listitem">
-n.d. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3532903/">https://pmc.ncbi.nlm.nih.gov/articles/PMC3532903/</a>.
-</div>
 <div id="ref-malopolska_antismog" class="csl-entry" role="listitem">
 <em>Anti-Smog Resolution</em>. 2026. Małopolska w zdrowej atmosferze. <a href="https://powietrze.malopolska.pl/en/anti-smog-resolution/">https://powietrze.malopolska.pl/en/anti-smog-resolution/</a>.
 </div>
@@ -939,11 +952,14 @@ Główny Inspektorat Ochrony Środowiska. n.d. <em>Bank Danych Pomiarowych [Meas
 <div id="ref-hersbach_ERA5" class="csl-entry" role="listitem">
 Hersbach, Bell, H. 2023. <em>ERA5 Hourly Data on Single Levels from 1940 to Present</em>. ECMWF. <a href="https://doi.org/10.24381/cds.adbb2d47">https://doi.org/10.24381/cds.adbb2d47</a>.
 </div>
-<div id="ref-iqair2025krakow" class="csl-entry" role="listitem">
-IQAir. 2025. <em>World’s Most Polluted Cities: Krakow, Poland</em>. <a href="https://www.iqair.com/me/world-most-polluted-cities?cities=BFZfmahGt9f5zhB5Q" class="uri">Https://www.iqair.com/me/world-most-polluted-cities?cities=BFZfmahGt9f5zhB5Q</a>.
+<div id="ref-horton2012stagnation" class="csl-entry" role="listitem">
+Horton, Daniel E., Harshvardhan, and Noah S. Diffenbaugh. 2012. <span>“Response of Air Stagnation Frequency to Anthropogenically Enhanced Radiative Forcing.”</span> <em>Environmental Research Letters</em> 7 (4): 044034. <a href="https://doi.org/10.1088/1748-9326/7/4/044034">https://doi.org/10.1088/1748-9326/7/4/044034</a>.
 </div>
 <div id="ref-iqair2026mostpolluted" class="csl-entry" role="listitem">
 IQAir. 2026. <em>World’s Most Polluted Countries</em>. <a href="https://www.iqair.com/me/world-most-polluted-countries" class="uri">Https://www.iqair.com/me/world-most-polluted-countries</a>.
+</div>
+<div id="ref-cleanairprogramme" class="csl-entry" role="listitem">
+Ministry of Climate and Environment. 2020. <em>Clean Air 2.0 Programme Launched</em>. Government of Poland. <a href="https://www.gov.pl/web/climate/clean-air-20-programme-launched">https://www.gov.pl/web/climate/clean-air-20-programme-launched</a>.
 </div>
 <div id="ref-Munoz_ERA5_LAND" class="csl-entry" role="listitem">
 Muñoz Sabater, J. 2019. <em>ERA5-Land Hourly Data from 2001 to Present</em>. ECMWF. <a href="https://doi.org/10.24381/CDS.E2161BAC">https://doi.org/10.24381/CDS.E2161BAC</a>.
@@ -953,9 +969,6 @@ National Weather Service. 2024. <em>Wind</em>. <span>National Oceanic and Atmosp
 </div>
 <div id="ref-partington2026poland" class="csl-entry" role="listitem">
 Partington, Richard. 2026. <span>“Poland’s ’Solidarity’ Push for EU Energy Resilience in Face of Russian Aggression.”</span> <em>The Guardian</em>, October 7. <a href="https://www.theguardian.com/world/2026/oct/07/poland-solidarity-eu-energy-resilience-russian-aggression-economy">https://www.theguardian.com/world/2026/oct/07/poland-solidarity-eu-energy-resilience-russian-aggression-economy</a>.
-</div>
-<div id="ref-who2021airquality" class="csl-entry" role="listitem">
-World Health Organization. 2021. <em>What Are the WHO Air Quality Guidelines?</em> <a href="https://www.who.int/news-room/feature-stories/detail/what-are-the-who-air-quality-guidelines" class="uri">Https://www.who.int/news-room/feature-stories/detail/what-are-the-who-air-quality-guidelines</a>.
 </div>
 <div id="ref-zareba2024air" class="csl-entry" role="listitem">
 Zareba, M., E. Weglinska, and T. Danek. 2024. <span>“Air Pollution Seasons in Urban Moderate Climate Areas Through Big Data Analytics.”</span> <em>Scientific Reports</em> 14: 3058. <a href="https://doi.org/10.1038/s41598-024-52733-w">https://doi.org/10.1038/s41598-024-52733-w</a>.
