@@ -33,7 +33,7 @@ Read the blog post [here](https://karolinasienko.github.io/poland-air-quality/re
 poland-air-quality
 ├── _freeze/
 ├── _quarto.yml 
-├── 01_clean_data.R
+├── 01_clean_data.R                     
 ├── data
     ├── 2011_PM2.5_24g.xlsx
     ├── 2012_PM2.5_24g.xlsx
@@ -65,9 +65,9 @@ poland-air-quality
     ├── poland_air_quality.jpg 
     └── poland_map.png
 ├── output     
-    └── clean_monthly_data.csv
+    └── clean_monthly_data.csv          
 ├── R    
-    └── util.R
+    └── util.R                             
 ├── README.md   
 └── reports
     ├── blog-post.qmd
@@ -94,12 +94,22 @@ The `01_clean_data.R` script cleans and combines the raw data and saves the resu
 
 ## Data Information & Access
 
-* Daily PM2.5 levels in Krakow, Warsaw, and Gdansk from 2011-2025: [GIOS station data](https://powietrze.gios.gov.pl/pjp/archives)
+The data are not included in this repository. To reproduce this analysis, you can download them from the sources below and save them in a `data/` folder in the project's root directory.
 
-* Weather data for all three cities from 2011-2025: [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api)
-  * Hourly 10m wind speed data 
-  * Hourly relative humidity data
-  * Daily 2m temperature data
+**PM2.5**
+
+Daily PM2.5 data came from the [GIOŚ measurement data bank archive](https://powietrze.gios.gov.pl/pjp/archives). For each year from 2011 to 2025, I downloaded the file "Wyniki pomiarów z [year] roku" ("Measurement results from [year]") and used the daily PM2.5 file (`PM2.5_24g.xlsx`).
+
+
+**Weather**
+
+Each city's data were downloaded from the [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api) using the ERA5-Seamless dataset, which combines ERA5 and ERA5-Land reanalysis. For January 1, 2011 to December 31, 2025, I downloaded hourly wind speed (10 m, in m/s) and daily mean temperature (2 m, in °C), with times in the Polish timezone (Europe/Berlin). The coordinates used were Kraków (50.0614, 19.9366), Warsaw (52.2298, 21.0118), and Gdańsk (54.3523, 18.6491).
+
+The exact queries for each city are linked below:
+
+- [Kraków](https://open-meteo.com/en/docs/historical-weather-api?csv_coordinates=50.06,+19.94%0A52.23,+21.01%0A54.35,+18.65&start_date=2011-01-01&end_date=2025-12-31&daily=temperature_2m_mean&hourly=wind_speed_10m&timezone=Europe%2FBerlin&wind_speed_unit=ms&models=era5_seamless&latitude=50.0614&longitude=19.9366#settings)
+- [Warsaw](https://open-meteo.com/en/docs/historical-weather-api?csv_coordinates=50.06,+19.94%0A52.23,+21.01%0A54.35,+18.65&start_date=2011-01-01&end_date=2025-12-31&daily=temperature_2m_mean&hourly=wind_speed_10m&timezone=Europe%2FBerlin&wind_speed_unit=ms&models=era5_seamless&latitude=52.2298&longitude=21.0118#settings)
+- [Gdańsk](https://open-meteo.com/en/docs/historical-weather-api?csv_coordinates=50.06,+19.94%0A52.23,+21.01%0A54.35,+18.65&start_date=2011-01-01&end_date=2025-12-31&daily=temperature_2m_mean&hourly=wind_speed_10m&timezone=Europe%2FBerlin&wind_speed_unit=ms&models=era5_seamless&latitude=54.3523&longitude=18.6491#settings)
 
 
 
@@ -110,3 +120,27 @@ Contributors: Max Czapanskiy & Sloane Stephenson
 
 
 ## References
+
+*Anti-Smog Resolution*. 2026. Małopolska w zdrowej atmosferze. https://powietrze.malopolska.pl/en/anti-smog-resolution/.
+
+European Commission. 2023. *Kraków – Air Protection*. Https://environment.ec.europa.eu/topics/urban-environment/european-green-capital-award/citizen-diaries/krakow-air-protection_en.
+
+Główny Inspektorat Ochrony Środowiska. n.d. *Bank Danych Pomiarowych [Measurement Data Bank]*. [Data set]. https://powietrze.gios.gov.pl/pjp/archives.
+
+Hersbach, Bell, H. 2023. *ERA5 Hourly Data on Single Levels from 1940 to Present*. ECMWF. https://doi.org/10.24381/cds.adbb2d47.
+
+Horton, Daniel E., Harshvardhan, and Noah S. Diffenbaugh. 2012. “Response of Air Stagnation Frequency to Anthropogenically Enhanced Radiative Forcing.” *Environmental Research Letters* 7 (4): 044034. https://doi.org/10.1088/1748-9326/7/4/044034.
+
+IQAir. 2026. *World’s Most Polluted Countries*. Https://www.iqair.com/me/world-most-polluted-countries.
+
+Ministry of Climate and Environment. 2020. *Clean Air 2.0 Programme Launched*. Government of Poland. https://www.gov.pl/web/climate/clean-air-20-programme-launched.
+
+Muñoz Sabater, J. 2019. *ERA5-Land Hourly Data from 2001 to Present*. ECMWF. https://doi.org/10.24381/CDS.E2161BAC.
+
+National Weather Service. 2024. *Wind*. National Oceanic and Atmospheric Administration (NOAA). https://www.weather.gov/pqr/wind.
+
+Partington, Richard. 2026. “Poland’s ’Solidarity’ Push for EU Energy Resilience in Face of Russian Aggression.” *The Guardian*, October 7. https://www.theguardian.com/world/2026/oct/07/poland-solidarity-eu-energy-resilience-russian-aggression-economy.
+
+Zareba, M., E. Weglinska, and T. Danek. 2024. “Air Pollution Seasons in Urban Moderate Climate Areas Through Big Data Analytics.” *Scientific Reports* 14: 3058. https://doi.org/10.1038/s41598-024-52733-w.
+
+Zippenfenig, Patrick. 2023.* Open-Meteo.com Weather API*. Released. https://doi.org/10.5281/zenodo.7970649.
