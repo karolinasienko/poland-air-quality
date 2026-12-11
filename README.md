@@ -143,4 +143,4 @@ Partington, Richard. 2026. “Poland’s ’Solidarity’ Push for EU Energy Res
 
 Zareba, M., E. Weglinska, and T. Danek. 2024. “Air Pollution Seasons in Urban Moderate Climate Areas Through Big Data Analytics.” *Scientific Reports* 14: 3058. https://doi.org/10.1038/s41598-024-52733-w.
 
-Zippenfenig, Patrick. 2023.* Open-Meteo.com Weather API*. Released. https://doi.org/10.5281/zenodo.7970649.
+Zippenfenig, Patrick. 2023. *Open-Meteo.com Weather API*. Released. https://doi.org/10.5281/zenodo.7970649.
