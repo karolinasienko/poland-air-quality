@@ -8,9 +8,9 @@
 
 <meta name="author" content="Karolina Sienko">
 <meta name="dcterms.date" content="2026-12-11">
-<meta name="description" content="Exploring air pollution across Polish cities and how wind speed and temperature relate to PM2.5 concentrations">
+<meta name="description" content="Comparing PM2.5 trends in Kraków, Warsaw, and Gdańsk before and after Kraków’s 2019 ban on burning coal and wood for heating">
 
-<title>Analyzing PM2.5 Concentrations in Poland</title>
+<title>The Impact of Kraków’s Solid-Fuel Ban on PM2.5</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -141,7 +141,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Analyzing PM2.5 Concentrations in Poland</h1>
+<h1 class="title">The Impact of Kraków’s Solid-Fuel Ban on PM2.5</h1>
   <div class="quarto-categories">
     <div class="quarto-category">R</div>
     <div class="quarto-category">MEDS</div>
@@ -151,7 +151,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Exploring air pollution across Polish cities and how wind speed and temperature relate to PM2.5 concentrations
+    Comparing PM2.5 trends in Kraków, Warsaw, and Gdańsk before and after Kraków’s 2019 ban on burning coal and wood for heating
   </div>
 </div>
 
@@ -205,7 +205,7 @@ figcaption {
 <section id="background" class="level2">
 <h2 class="anchored" data-anchor-id="background">Background</h2>
 <p>Poland relies heavily on coal, which generated over 50% of its electricity in 2025, compared with around 15% in the US <span class="citation" data-cites="partington2026poland">(<a href="#ref-partington2026poland" role="doc-biblioref">Partington 2026</a>)</span>. Polish people also widely burn coal and wood to heat their homes, which contributes to some of the worst air quality in Europe. In 2025, Poland’s average annual PM2.5 concentration was 15.4 µg/m³, more than <strong>3 times</strong> the World Health Organization’s guideline of 5 µg/m³. Kraków, Poland’s second-largest city and historically one of the most polluted in Europe <span class="citation" data-cites="europeancommission2023krakow">(<a href="#ref-europeancommission2023krakow" role="doc-biblioref">European Commission 2023</a>)</span>, averaged 17.4 µg/m³, almost <strong>3.5 times</strong> the guideline <span class="citation" data-cites="iqair2026mostpolluted">(<a href="#ref-iqair2026mostpolluted" role="doc-biblioref">IQAir 2026</a>)</span>.</p>
-<p>To combat this, Poland’s national, regional, and city governments have made steps to restrict household burning. In May 2020, Poland launched their Clean Air Programme, a nationwide subsidy scheme that pays for home renovations and heating upgrades in houses to cut smog and energy use <span class="citation" data-cites="cleanairprogramme">(<a href="#ref-cleanairprogramme" role="doc-biblioref">Ministry of Climate and Environment 2020</a>)</span>. Since 2017, the Małopolska region (which includes Kraków) has banned burning coal sludge and wet wood, and has required new boilers, stoves, and fireplaces to meet EU emission standards. Since May 2024, households across the region have had to replace older coal and wood boilers that meet no emission standards. The city of Kraków went further by implementing a ban on September 1, 2019 that prohibited burning solid fuels, such as coal and wood, in boilers, stoves, and fireplaces altogether <span class="citation" data-cites="malopolska_antismog">(<a href="#ref-malopolska_antismog" role="doc-biblioref"><em>Anti-Smog Resolution</em> 2026</a>)</span>.</p>
+<p>To combat this, Poland’s national, regional, and city governments have made steps to restrict household burning. In May 2020, Poland launched their Clean Air Programme, a nationwide subsidy scheme that pays for home renovations and heating upgrades in houses to cut smog and energy use <span class="citation" data-cites="cleanairprogramme">(<a href="#ref-cleanairprogramme" role="doc-biblioref">Ministry of Climate and Environment 2020</a>)</span>. Since 2017, the Małopolska region (which includes Kraków) has banned burning coal sludge and wet wood, and has required new boilers, stoves, and fireplaces to meet EU emission standards. Since May 2024, households across the region have had to replace older coal and wood boilers that don’t meet any emission standards. The city of Kraków went further by implementing a ban on September 1, 2019 that prohibited burning solid fuels, such as coal and wood, in boilers, stoves, and fireplaces altogether <span class="citation" data-cites="malopolska_antismog">(<a href="#ref-malopolska_antismog" role="doc-biblioref"><em>Anti-Smog Resolution</em> 2026</a>)</span>.</p>
 <section id="research-questions" class="level3">
 <h3 class="anchored" data-anchor-id="research-questions">Research Questions</h3>
 <p>This analysis aims to answer the questions:</p>
