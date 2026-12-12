@@ -1,4 +1,4 @@
-# PM2.5 Concentrations in Polish Cities
+# The Impact of Kraków's Solid-Fuel Ban on PM2.5
 
 ![Krakow Smog](images/poland_air_quality.jpg)
 <p align="center">
